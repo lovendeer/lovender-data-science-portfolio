@@ -25,6 +25,10 @@ The local machine is currently authenticated to a different GitHub account. Publ
 
 In the new repository select **Settings → Pages → Source → GitHub Actions**. The workflow tests the projects, builds the website and deploys `dist/`. Vite relative asset URLs support both a repository subpath and a domain root.
 
+## Netlify (primary host)
+
+`netlify.toml` holds the build settings (`npm ci && npm run build`, publish `dist`, Node.js 22). The Netlify site is connected to `lovendeer/lovender-data-science-portfolio`, so every push to `main` redeploys automatically. No environment variables are required.
+
 ## Other static hosts
 
 Upload `dist/` to Netlify, Cloudflare Pages or Vercel. For git-integrated hosting: build command `npm run build`; output directory `dist`; Node.js 22. No environment variables or paid database are required.
