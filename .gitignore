@@ -24,3 +24,6 @@ scripts/cv-tools/node_modules/
 .cache/
 .coverage
 .coverage.*
+
+# Local Netlify folder
+.netlify
