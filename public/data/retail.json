@@ -1,0 +1,858 @@
+{
+  "slug": "retail",
+  "title": "Retail & Customer Intelligence",
+  "subtitle": "541,909 real transaction lines, audited sales accounting and interpretable customer segments.",
+  "source": {
+    "name": "UCI Online Retail — Daqing Chen (2015)",
+    "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "license": "CC BY 4.0",
+    "note": "UCI DOI: 10.24432/C5BW33. UK non-store giftware retailer; amounts in GBP. Educational portfolio analysis. Pinned third-party mirror of the UCI workbook used because the original UCI ZIP transfer was truncated in this environment. Byte equivalence to the unavailable original ZIP was not independently established; full row count, schema and analytical accounting were validated.",
+    "transport": "https://raw.githubusercontent.com/WanshikaGautam/OnlineRetailDataset/dabf7d7ad924b935dc6c4a9dcdbaf9acc9b75ad7/Online%20Retail.xlsx"
+  },
+  "generatedAt": "2026-10-28T05:17:42.190310+00:00",
+  "overview": {
+    "rows": 541909,
+    "cleanRows": 524878,
+    "features": 6,
+    "fields": 8,
+    "period": "2010-12-01 to 2011-12-09"
+  },
+  "kpis": [
+    {
+      "label": "Gross purchase revenue",
+      "value": 10642110.8,
+      "unit": "GBP",
+      "detail": "Positive purchases, including anonymous customers; before returns."
+    },
+    {
+      "label": "Net signed ledger",
+      "value": 9748131.07,
+      "unit": "GBP",
+      "detail": "Gross minus returns / adjustments; not audited accounting revenue."
+    },
+    {
+      "label": "Identified customers",
+      "value": 4338,
+      "detail": "Customers with at least one valid purchase."
+    },
+    {
+      "label": "Repeat customers",
+      "value": 65.58,
+      "unit": "%",
+      "detail": "More than one distinct purchase invoice in this window."
+    },
+    {
+      "label": "Cluster silhouette",
+      "value": 0.4252,
+      "detail": "Fixed random sample of up to 2,000 customers. Not prediction accuracy."
+    }
+  ],
+  "quality": [
+    {
+      "label": "Raw rows",
+      "value": 541909
+    },
+    {
+      "label": "Duplicates removed",
+      "value": 5268
+    },
+    {
+      "label": "Invalid dates",
+      "value": 0
+    },
+    {
+      "label": "Invalid numeric or keys",
+      "value": 0
+    },
+    {
+      "label": "Nonpositive prices",
+      "value": 2512
+    },
+    {
+      "label": "Zero quantities",
+      "value": 0
+    },
+    {
+      "label": "Return or adjustment rows",
+      "value": 9251
+    },
+    {
+      "label": "Purchase missing customer rows",
+      "value": 132186
+    },
+    {
+      "label": "Identified purchase rows",
+      "value": 392692
+    },
+    {
+      "label": "Purchase rows",
+      "value": 524878
+    }
+  ],
+  "insights": [
+    {
+      "title": "Separate sales opportunity from ledger adjustments",
+      "body": "Valid gross purchases total £10,642,110.80; signed returns / adjustments total £893,979.73. Their difference is £9,748,131.07; unmatched adjustments are not a product return rate."
+    },
+    {
+      "title": "Anonymous sales materially limit CRM coverage",
+      "body": "16.5% of gross purchase revenue has no customer ID. These sales remain in EDA but cannot be assigned to RFM or retention cohorts."
+    },
+    {
+      "title": "A concentrated, UK-led customer base",
+      "body": "The UK accounts for 84.6% of gross purchase revenue. The highest-median-value cluster contains 38.5% of identified customers and 85.1% of their observed gross purchases."
+    },
+    {
+      "title": "Use robust basket summaries",
+      "body": "Median invoice value is £303.30, versus a 99th percentile of £4,821.17. Large wholesale-like invoices make the average an incomplete picture."
+    }
+  ],
+  "charts": [
+    {
+      "id": "monthly-revenue",
+      "title": "Monthly gross and net purchase ledger",
+      "type": "line",
+      "xKey": "month",
+      "yKey": "grossRevenue",
+      "series": [
+        "grossRevenue",
+        "netRevenue",
+        "returnValue"
+      ],
+      "data": [
+        {
+          "month": "2010-12",
+          "grossRevenue": 821452.73,
+          "orders": 1559,
+          "returnValue": 74729.12,
+          "netRevenue": 746723.61
+        },
+        {
+          "month": "2011-01",
+          "grossRevenue": 689811.61,
+          "orders": 1086,
+          "returnValue": 131363.05,
+          "netRevenue": 558448.5599999999
+        },
+        {
+          "month": "2011-02",
+          "grossRevenue": 522545.56,
+          "orders": 1100,
+          "returnValue": 25519.15,
+          "netRevenue": 497026.41
+        },
+        {
+          "month": "2011-03",
+          "grossRevenue": 716215.26,
+          "orders": 1454,
+          "returnValue": 34201.28,
+          "netRevenue": 682013.98
+        },
+        {
+          "month": "2011-04",
+          "grossRevenue": 536968.491,
+          "orders": 1246,
+          "returnValue": 44600.65,
+          "netRevenue": 492367.841
+        },
+        {
+          "month": "2011-05",
+          "grossRevenue": 769296.61,
+          "orders": 1681,
+          "returnValue": 47202.51,
+          "netRevenue": 722094.1
+        },
+        {
+          "month": "2011-06",
+          "grossRevenue": 760547.01,
+          "orders": 1533,
+          "returnValue": 70569.78,
+          "netRevenue": 689977.23
+        },
+        {
+          "month": "2011-07",
+          "grossRevenue": 718076.121,
+          "orders": 1475,
+          "returnValue": 37919.13,
+          "netRevenue": 680156.991
+        },
+        {
+          "month": "2011-08",
+          "grossRevenue": 757841.38,
+          "orders": 1361,
+          "returnValue": 54330.8,
+          "netRevenue": 703510.58
+        },
+        {
+          "month": "2011-09",
+          "grossRevenue": 1056435.192,
+          "orders": 1837,
+          "returnValue": 38838.51,
+          "netRevenue": 1017596.682
+        },
+        {
+          "month": "2011-10",
+          "grossRevenue": 1151263.73,
+          "orders": 2040,
+          "returnValue": 81895.5,
+          "netRevenue": 1069368.23
+        },
+        {
+          "month": "2011-11",
+          "grossRevenue": 1503866.78,
+          "orders": 2769,
+          "returnValue": 47720.98,
+          "netRevenue": 1456145.8
+        },
+        {
+          "month": "2011-12",
+          "grossRevenue": 637790.33,
+          "orders": 819,
+          "returnValue": 205089.27,
+          "netRevenue": 432701.0599999999
+        }
+      ],
+      "note": "December 2011 ends on December 9; compare complete months only. Return value is shown as a positive deduction."
+    },
+    {
+      "id": "monthly-orders",
+      "title": "Purchase invoices by month",
+      "type": "bar",
+      "xKey": "month",
+      "yKey": "orders",
+      "data": [
+        {
+          "month": "2010-12",
+          "orders": 1559
+        },
+        {
+          "month": "2011-01",
+          "orders": 1086
+        },
+        {
+          "month": "2011-02",
+          "orders": 1100
+        },
+        {
+          "month": "2011-03",
+          "orders": 1454
+        },
+        {
+          "month": "2011-04",
+          "orders": 1246
+        },
+        {
+          "month": "2011-05",
+          "orders": 1681
+        },
+        {
+          "month": "2011-06",
+          "orders": 1533
+        },
+        {
+          "month": "2011-07",
+          "orders": 1475
+        },
+        {
+          "month": "2011-08",
+          "orders": 1361
+        },
+        {
+          "month": "2011-09",
+          "orders": 1837
+        },
+        {
+          "month": "2011-10",
+          "orders": 2040
+        },
+        {
+          "month": "2011-11",
+          "orders": 2769
+        },
+        {
+          "month": "2011-12",
+          "orders": 819
+        }
+      ],
+      "note": "Distinct positive-purchase invoices, not line counts."
+    },
+    {
+      "id": "country-revenue",
+      "title": "Top 10 countries by gross purchase revenue",
+      "type": "bar",
+      "xKey": "country",
+      "yKey": "revenue",
+      "data": [
+        {
+          "country": "United Kingdom",
+          "revenue": 9001744.094,
+          "orders": 18019
+        },
+        {
+          "country": "Netherlands",
+          "revenue": 285446.34,
+          "orders": 94
+        },
+        {
+          "country": "EIRE",
+          "revenue": 283140.52,
+          "orders": 288
+        },
+        {
+          "country": "Germany",
+          "revenue": 228678.4,
+          "orders": 457
+        },
+        {
+          "country": "France",
+          "revenue": 209625.37,
+          "orders": 392
+        },
+        {
+          "country": "Australia",
+          "revenue": 138453.81,
+          "orders": 57
+        },
+        {
+          "country": "Spain",
+          "revenue": 61558.56,
+          "orders": 90
+        },
+        {
+          "country": "Switzerland",
+          "revenue": 57067.6,
+          "orders": 54
+        },
+        {
+          "country": "Belgium",
+          "revenue": 41196.34,
+          "orders": 98
+        },
+        {
+          "country": "Sweden",
+          "revenue": 38367.83,
+          "orders": 36
+        }
+      ]
+    },
+    {
+      "id": "rfm-segments",
+      "title": "Rule-based RFM customer segments",
+      "type": "bar",
+      "xKey": "segment",
+      "yKey": "customers",
+      "data": [
+        {
+          "segment": "At-risk repeat",
+          "customers": 765,
+          "revenue": 919286.912
+        },
+        {
+          "segment": "Champions",
+          "customers": 911,
+          "revenue": 5676143.38
+        },
+        {
+          "segment": "Loyal / repeat",
+          "customers": 1169,
+          "revenue": 1677789.041
+        },
+        {
+          "segment": "Occasional / lapsed",
+          "customers": 1257,
+          "revenue": 537788.911
+        },
+        {
+          "segment": "Recent low-frequency",
+          "customers": 236,
+          "revenue": 76200.65
+        }
+      ],
+      "note": "Tie-preserving percentile ranks. Business labels are heuristic, not validated personas."
+    },
+    {
+      "id": "basket-distribution",
+      "title": "Purchase invoice value distribution (GBP)",
+      "type": "bar",
+      "xKey": "basket",
+      "yKey": "orders",
+      "data": [
+        {
+          "basket": "0-50",
+          "orders": 1627
+        },
+        {
+          "basket": "50-100",
+          "orders": 1113
+        },
+        {
+          "basket": "100-250",
+          "orders": 5637
+        },
+        {
+          "basket": "250-500",
+          "orders": 6679
+        },
+        {
+          "basket": "500-1k",
+          "orders": 3071
+        },
+        {
+          "basket": "1k-5k",
+          "orders": 1648
+        },
+        {
+          "basket": "5k+",
+          "orders": 185
+        }
+      ],
+      "note": "Left-inclusive bands; positive-purchase invoices only."
+    },
+    {
+      "id": "k-selection",
+      "title": "K-means k selection",
+      "type": "line",
+      "xKey": "k",
+      "yKey": "silhouette",
+      "data": [
+        {
+          "k": 2,
+          "silhouette": 0.4251876089244755,
+          "inertia": 6476.506937053546,
+          "daviesBouldin": 0.8912650182014639,
+          "calinskiHarabasz": 4376.832376623862
+        },
+        {
+          "k": 3,
+          "silhouette": 0.329678829867433,
+          "inertia": 4858.078487594689,
+          "daviesBouldin": 1.0436548803612322,
+          "calinskiHarabasz": 3638.9044063826223
+        },
+        {
+          "k": 4,
+          "silhouette": 0.33021277287195977,
+          "inertia": 3925.2744726728597,
+          "daviesBouldin": 1.0171612062338782,
+          "calinskiHarabasz": 3345.045536012865
+        },
+        {
+          "k": 5,
+          "silhouette": 0.3196949670376159,
+          "inertia": 3269.0747590373057,
+          "daviesBouldin": 0.982311703458523,
+          "calinskiHarabasz": 3229.1238770751
+        },
+        {
+          "k": 6,
+          "silhouette": 0.3185322270556646,
+          "inertia": 2840.6539692579695,
+          "daviesBouldin": 1.0215073530861847,
+          "calinskiHarabasz": 3102.9130829268215
+        }
+      ],
+      "note": "k=2–6; choose highest sampled silhouette. Other diagnostics retained in findings."
+    },
+    {
+      "id": "cluster-profile",
+      "title": "Aggregate cluster profiles",
+      "type": "scatter",
+      "xKey": "recencyDays",
+      "yKey": "monetary",
+      "data": [
+        {
+          "Cluster": 0,
+          "customers": 1668,
+          "recencyDays": 17.0,
+          "orders": 6.0,
+          "monetary": 2058.17,
+          "revenue": 7565611.801,
+          "revenueShare": 0.8512922214,
+          "customerShare": 0.3845089903,
+          "label": "Cluster 0: recent repeat"
+        },
+        {
+          "Cluster": 1,
+          "customers": 2670,
+          "recencyDays": 96.0,
+          "orders": 1.0,
+          "monetary": 362.01,
+          "revenue": 1321597.093,
+          "revenueShare": 0.1487077786,
+          "customerShare": 0.6154910097,
+          "label": "Cluster 1: lapsed one-order"
+        }
+      ],
+      "note": "Each point is a cluster median, not an individual customer. Monetary is gross observed spend, not lifetime value."
+    }
+  ],
+  "models": [
+    {
+      "name": "Log-scaled RFM K-means",
+      "metrics": {
+        "selectedK": 2,
+        "silhouette": 0.4251876089244755,
+        "daviesBouldin": 0.8912650182014639,
+        "calinskiHarabasz": 4376.832376623862,
+        "inertia": 6476.506937053546,
+        "customers": 4338,
+        "silhouetteSample": 2000
+      },
+      "note": "log1p(R,F,M), StandardScaler, seed 42, n_init=20. k selected on the same observed window; internal separation diagnostics, not held-out predictive performance."
+    }
+  ],
+  "methodology": [
+    "Fetch the official UCI archive or an explicitly requested commit-pinned workbook mirror; validate ZIP/XLSX CRC and retain the actual transport URL, SHA-256 provenance and environment versions.",
+    "Remove exact duplicate rows; sequentially quarantine invalid dates, nonfinite numeric values / missing invoice or stock keys, nonpositive prices and zero quantities. Counts partition all input rows.",
+    "Treat C-prefixed invoice IDs or negative quantities as signed returns/adjustments. Cancellation amounts are always negative; keep gross purchases and return deductions separately.",
+    "Retain missing descriptions and anonymous buyers in EDA. Restrict customer models and cohorts to known IDs; exclude returns from purchase-based RFM.",
+    "RFM: days since latest purchase at one day after the dataset's latest purchase date; frequency = distinct invoices; monetary = observed gross purchase spend.",
+    "Use tie-preserving percentile ranks for rule-based RFM segments; use log1p and standardized RFM for seeded K-means, evaluating k=2 through 6 with fixed-sample silhouette.",
+    "Cohorts use first observed purchase month; unobserved future cells are null. No customer identifiers, raw transactions or model binaries are published."
+  ],
+  "limitations": [
+    "Historical, single-retailer, UK-dominated 2010–2011 data; not a current market estimate or a client deployment.",
+    "December 2011 is partial; the December 2010 cohort is left-censored and may contain established customers. Recent cohorts are right-censored.",
+    "Returns and stock/account adjustments cannot reliably be linked to original purchases; net ledger is not audited revenue, margin or a true return rate.",
+    "Anonymous customers are excluded from segmentation; gross-spend RFM may overstate value for heavy returners. No CLV, causal uplift, churn probability or prediction accuracy is claimed.",
+    "K-means assumes distance-based, broadly spherical groups. Results depend on scaling, k search range and unusual wholesale buyers; labels require business validation.",
+    "Exact duplicate removal can remove legitimate identical line items; this explicit assumption affects totals. No inflation, VAT, shipping or currency conversion adjustment is applied.",
+    "Positive shipping, manual and service lines are retained; the totals describe valid transaction value, not merchandise-only sales."
+  ],
+  "cohorts": {
+    "definition": "Fraction of each first-observed purchase-month cohort purchasing again at month age; month 0 = 1.",
+    "partialFinalMonth": "2011-12",
+    "data": [
+      {
+        "cohort": "2010-12",
+        "customers": 885,
+        "retention": [
+          1.0,
+          0.36610169491525424,
+          0.3231638418079096,
+          0.384180790960452,
+          0.36271186440677966,
+          0.3977401129943503,
+          0.36271186440677966,
+          0.34915254237288135,
+          0.3536723163841808,
+          0.3954802259887006,
+          0.37401129943502825,
+          0.5028248587570622,
+          0.2655367231638418
+        ]
+      },
+      {
+        "cohort": "2011-01",
+        "customers": 417,
+        "retention": [
+          1.0,
+          0.22062350119904076,
+          0.26618705035971224,
+          0.2302158273381295,
+          0.3213429256594724,
+          0.28776978417266186,
+          0.24700239808153476,
+          0.2422062350119904,
+          0.2997601918465228,
+          0.3261390887290168,
+          0.3645083932853717,
+          0.11750599520383694,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-02",
+        "customers": 380,
+        "retention": [
+          1.0,
+          0.1868421052631579,
+          0.1868421052631579,
+          0.28421052631578947,
+          0.2710526315789474,
+          0.24736842105263157,
+          0.25263157894736843,
+          0.2789473684210526,
+          0.24736842105263157,
+          0.30526315789473685,
+          0.06842105263157895,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-03",
+        "customers": 452,
+        "retention": [
+          1.0,
+          0.1504424778761062,
+          0.252212389380531,
+          0.19911504424778761,
+          0.2234513274336283,
+          0.168141592920354,
+          0.2676991150442478,
+          0.23008849557522124,
+          0.27876106194690264,
+          0.08628318584070796,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-04",
+        "customers": 300,
+        "retention": [
+          1.0,
+          0.21333333333333335,
+          0.20333333333333334,
+          0.21,
+          0.19666666666666666,
+          0.22666666666666666,
+          0.21666666666666667,
+          0.26,
+          0.07333333333333333,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-05",
+        "customers": 284,
+        "retention": [
+          1.0,
+          0.19014084507042253,
+          0.17253521126760563,
+          0.17253521126760563,
+          0.20774647887323944,
+          0.2323943661971831,
+          0.2640845070422535,
+          0.09507042253521127,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-06",
+        "customers": 242,
+        "retention": [
+          1.0,
+          0.17355371900826447,
+          0.15702479338842976,
+          0.2644628099173554,
+          0.23140495867768596,
+          0.3347107438016529,
+          0.09504132231404959,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-07",
+        "customers": 188,
+        "retention": [
+          1.0,
+          0.18085106382978725,
+          0.2074468085106383,
+          0.22340425531914893,
+          0.2712765957446808,
+          0.11170212765957446,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-08",
+        "customers": 169,
+        "retention": [
+          1.0,
+          0.20710059171597633,
+          0.2485207100591716,
+          0.24260355029585798,
+          0.1242603550295858,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-09",
+        "customers": 299,
+        "retention": [
+          1.0,
+          0.23411371237458195,
+          0.3010033444816054,
+          0.11371237458193979,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-10",
+        "customers": 358,
+        "retention": [
+          1.0,
+          0.24022346368715083,
+          0.11452513966480447,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-11",
+        "customers": 323,
+        "retention": [
+          1.0,
+          0.11145510835913312,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "cohort": "2011-12",
+        "customers": 41,
+        "retention": [
+          1.0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "raw_rows": 541909,
+    "raw_missing_customer_rows": 135080,
+    "raw_missing_description_rows": 1454,
+    "cancellation_rows": 9251,
+    "negative_quantity_non_cancellation_rows": 0,
+    "positive_quantity_cancellations": 0,
+    "duplicates_removed": 5268,
+    "invalid_dates": 0,
+    "invalid_numeric_or_keys": 0,
+    "nonpositive_prices": 2512,
+    "zero_quantities": 0,
+    "return_or_adjustment_rows": 9251,
+    "purchase_rows": 524878,
+    "partition": {
+      "duplicates_removed": 5268,
+      "invalid_dates": 0,
+      "invalid_numeric_or_keys": 0,
+      "nonpositive_prices": 2512,
+      "zero_quantities": 0,
+      "return_or_adjustment_rows": 9251,
+      "purchase_rows": 524878
+    },
+    "purchase_missing_customer_rows": 132186,
+    "identified_purchase_rows": 392692,
+    "gross_purchase_revenue": 10642110.804000001,
+    "return_adjustment_value": 893979.73,
+    "net_ledger_revenue": 9748131.074000001,
+    "identified_customers": 4338,
+    "purchase_invoices": 19960,
+    "purchase_countries": 38,
+    "anonymous_gross_revenue_share": 0.1649016762107375,
+    "uk_gross_revenue_share": 0.8458607751590554,
+    "repeat_customer_share": 0.6558321807284463,
+    "basket_value_quantiles_gbp": {
+      "0.5": 303.3,
+      "0.9": 938.391,
+      "0.95": 1585.921,
+      "0.99": 4821.165399999995
+    },
+    "snapshot_date": "2011-12-10"
+  },
+  "provenance": {
+    "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "transportUrl": "https://raw.githubusercontent.com/WanshikaGautam/OnlineRetailDataset/dabf7d7ad924b935dc6c4a9dcdbaf9acc9b75ad7/Online%20Retail.xlsx",
+    "workbookSha256": "8521a868cbfe48874de5ed2f282d84fd389ab030d2bd0245139e667e42207729",
+    "workbookBytes": 23739219,
+    "transportNote": "Pinned third-party mirror of the UCI workbook used because the original UCI ZIP transfer was truncated in this environment. Byte equivalence to the unavailable original ZIP was not independently established; full row count, schema and analytical accounting were validated."
+  },
+  "clusterProfiles": [
+    {
+      "Cluster": 0,
+      "customers": 1668,
+      "recencyDays": 17.0,
+      "orders": 6.0,
+      "monetary": 2058.17,
+      "revenue": 7565611.801,
+      "revenueShare": 0.8512922214,
+      "customerShare": 0.3845089903,
+      "label": "Cluster 0: recent repeat"
+    },
+    {
+      "Cluster": 1,
+      "customers": 2670,
+      "recencyDays": 96.0,
+      "orders": 1.0,
+      "monetary": 362.01,
+      "revenue": 1321597.093,
+      "revenueShare": 0.1487077786,
+      "customerShare": 0.6154910097,
+      "label": "Cluster 1: lapsed one-order"
+    }
+  ],
+  "environment": {
+    "python": "3.14.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.1",
+    "scikitLearn": "1.9.0",
+    "scipy": "1.18.0",
+    "openpyxl": "3.1.5",
+    "requests": "2.32.5",
+    "threadpoolctl": "3.6.0"
+  }
+}

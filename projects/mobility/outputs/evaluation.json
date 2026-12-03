@@ -1,0 +1,244 @@
+{
+  "models": [
+    {
+      "name": "Weekly seasonal naive",
+      "metrics": {
+        "MAE": 1223.4326241134752,
+        "RMSE": 1790.026835251915,
+        "R2": 0.11291507330851913
+      },
+      "cvMAE": 930.178494623656,
+      "cvFoldMAE": [
+        612.3763440860215,
+        1015.0215053763441,
+        866.6451612903226,
+        1186.6881720430108,
+        970.1612903225806
+      ],
+      "params": {
+        "lag_days": 7
+      },
+      "predictionKey": "seasonal_naive",
+      "note": "Predict target day using its observed demand seven days earlier."
+    },
+    {
+      "name": "Ridge regression",
+      "metrics": {
+        "MAE": 908.4482868267615,
+        "RMSE": 1267.5170837008857,
+        "R2": 0.5552112857269864
+      },
+      "cvMAE": 664.007340872438,
+      "cvFoldMAE": [
+        459.52987983369434,
+        649.4292527611336,
+        616.440316089701,
+        884.3813698642182,
+        710.2558858134427
+      ],
+      "params": {
+        "ridge__alpha": 100.0
+      },
+      "predictionKey": "ridge",
+      "note": "Training-only expanding-window MAE tuning; estimator frozen on holdout; negative predictions clipped at zero."
+    },
+    {
+      "name": "Gradient-boosted trees",
+      "metrics": {
+        "MAE": 1161.6130383293362,
+        "RMSE": 1625.1903449490867,
+        "R2": 0.2687690190413099
+      },
+      "cvMAE": 1009.3338189521897,
+      "cvFoldMAE": [
+        829.7566529582116,
+        712.8402248610355,
+        661.4105188463978,
+        1606.4069543401097,
+        1236.2547437551937
+      ],
+      "params": {
+        "l2_regularization": 10.0,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7
+      },
+      "predictionKey": "tree",
+      "note": "Training-only expanding-window MAE tuning; estimator frozen on holdout; negative predictions clipped at zero."
+    }
+  ],
+  "evidence": {
+    "raw_daily_period": "2011-01-01 to 2012-12-31",
+    "feature_warmup_rows": 28,
+    "usable": {
+      "start": "2011-01-29",
+      "end": "2012-12-31",
+      "rows": 703
+    },
+    "train": {
+      "start": "2011-01-29",
+      "end": "2012-08-12",
+      "rows": 562
+    },
+    "holdout": {
+      "start": "2012-08-13",
+      "end": "2012-12-31",
+      "rows": 141
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2011-05-05",
+          "rows": 97
+        },
+        "validation": {
+          "start": "2011-05-06",
+          "end": "2011-08-06",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 2,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2011-08-06",
+          "rows": 190
+        },
+        "validation": {
+          "start": "2011-08-07",
+          "end": "2011-11-07",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 3,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2011-11-07",
+          "rows": 283
+        },
+        "validation": {
+          "start": "2011-11-08",
+          "end": "2012-02-08",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 4,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2012-02-08",
+          "rows": 376
+        },
+        "validation": {
+          "start": "2012-02-09",
+          "end": "2012-05-11",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 5,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2012-05-11",
+          "rows": 469
+        },
+        "validation": {
+          "start": "2012-05-12",
+          "end": "2012-08-12",
+          "rows": 93
+        }
+      }
+    ],
+    "selection_metric": "mean expanding-window validation MAE (five folds), including baseline",
+    "selected_model": "Ridge regression",
+    "selected_prediction_key": "ridge",
+    "features": [
+      "lag_1",
+      "lag_2",
+      "lag_7",
+      "lag_14",
+      "lag_28",
+      "rolling_mean_7",
+      "rolling_mean_14",
+      "rolling_mean_28",
+      "rolling_std_7",
+      "trend_days",
+      "holiday",
+      "workingday",
+      "annual_sin",
+      "annual_cos",
+      "weekday_0",
+      "weekday_1",
+      "weekday_2",
+      "weekday_3",
+      "weekday_4",
+      "weekday_5",
+      "weekday_6"
+    ],
+    "feature_count": 21,
+    "horizon": "rolling one-step-ahead (next day)",
+    "refit_during_holdout": false,
+    "holdout_history": "Earlier holdout actuals are available after each day finishes; never future actuals.",
+    "excluded_predictors": [
+      "cnt",
+      "casual",
+      "registered",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "weathersit"
+    ]
+  },
+  "quality": {
+    "daily_raw_rows": 731,
+    "hourly_raw_rows": 17379,
+    "daily_missing_cells": 0,
+    "hourly_missing_cells": 0,
+    "daily_exact_duplicates": 0,
+    "hourly_exact_duplicates": 0,
+    "daily_invalid_dates": 0,
+    "hourly_invalid_dates": 0,
+    "daily_duplicate_dates": 0,
+    "hourly_duplicate_timestamps": 0,
+    "daily_negative_counts": 0,
+    "hourly_negative_counts": 0,
+    "daily_component_mismatches": 0,
+    "hourly_component_mismatches": 0,
+    "invalid_hour_values": 0,
+    "daily_weather_out_of_range": 0,
+    "hourly_weather_out_of_range": 0,
+    "daily_normalized_weather_out_of_range": 0,
+    "missing_daily_dates": 0,
+    "expected_hour_slots": 17544,
+    "missing_hour_slots": 165,
+    "daily_hourly_total_mismatches": 0,
+    "daily_clean_rows": 731,
+    "hourly_clean_rows": 17379,
+    "rows_removed": 0,
+    "cells_imputed": 0,
+    "missing_hours_imputed": 0
+  },
+  "provenance": {
+    "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "archive_sha256": "63abf6f82d23a8e133fd74fbf184fc2ad5a31cc18f761f3d94c14b3662c97cc8",
+    "day_csv_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+    "hour_csv_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+    "download_method": "Pinned third-party mirror of UCI CSVs; locally assembled cache ZIP, not official archive bytes",
+    "download_urls": [
+      "https://raw.githubusercontent.com/KeithJLZ/UCI-Bike-Sharing-Dataset/f6781459ddfb55e94fc0f984c610a0cd8957b870/day.csv",
+      "https://raw.githubusercontent.com/KeithJLZ/UCI-Bike-Sharing-Dataset/f6781459ddfb55e94fc0f984c610a0cd8957b870/hour.csv",
+      "https://raw.githubusercontent.com/KeithJLZ/UCI-Bike-Sharing-Dataset/f6781459ddfb55e94fc0f984c610a0cd8957b870/Readme.txt"
+    ],
+    "mirror_commit": "f6781459ddfb55e94fc0f984c610a0cd8957b870",
+    "reason": "Official UCI ZIP endpoint timed out during delivery; mirror explicitly requested."
+  },
+  "environment": {
+    "python": "3.14.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.1",
+    "sklearn": "1.9.0"
+  }
+}

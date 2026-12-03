@@ -1,0 +1,297 @@
+{
+  "total_rentals": 3292679,
+  "mean_daily_rentals": 4504.3488372093025,
+  "peak_date": "2012-09-15",
+  "peak_daily_rentals": 8714,
+  "hourly_workingday_peak_hour": 17,
+  "hourly_nonworking_peak_hour": 13,
+  "correlation_matrix": {
+    "cnt": {
+      "cnt": 1.0,
+      "temp": 0.627494009,
+      "atemp": 0.6310656998,
+      "hum": -0.1006585621,
+      "windspeed": -0.2345449974,
+      "workingday": 0.0611560631
+    },
+    "temp": {
+      "cnt": 0.627494009,
+      "temp": 1.0,
+      "atemp": 0.9917015532,
+      "hum": 0.126962939,
+      "windspeed": -0.1579441204,
+      "workingday": 0.0526598102
+    },
+    "atemp": {
+      "cnt": 0.6310656998,
+      "temp": 0.9917015532,
+      "atemp": 1.0,
+      "hum": 0.1399880599,
+      "windspeed": -0.1836429667,
+      "workingday": 0.0521822751
+    },
+    "hum": {
+      "cnt": -0.1006585621,
+      "temp": 0.126962939,
+      "atemp": 0.1399880599,
+      "hum": 1.0,
+      "windspeed": -0.2484890986,
+      "workingday": 0.0243270458
+    },
+    "windspeed": {
+      "cnt": -0.2345449974,
+      "temp": -0.1579441204,
+      "atemp": -0.1836429667,
+      "hum": -0.2484890986,
+      "windspeed": 1.0,
+      "workingday": -0.0187964866
+    },
+    "workingday": {
+      "cnt": 0.0611560631,
+      "temp": 0.0526598102,
+      "atemp": 0.0521822751,
+      "hum": 0.0243270458,
+      "windspeed": -0.0187964866,
+      "workingday": 1.0
+    }
+  },
+  "monthly": [
+    {
+      "month": "2011-01",
+      "rentals": 38189,
+      "mean_daily": 1231.9032258065,
+      "days": 31
+    },
+    {
+      "month": "2011-02",
+      "rentals": 48215,
+      "mean_daily": 1721.9642857143,
+      "days": 28
+    },
+    {
+      "month": "2011-03",
+      "rentals": 64045,
+      "mean_daily": 2065.9677419355,
+      "days": 31
+    },
+    {
+      "month": "2011-04",
+      "rentals": 94870,
+      "mean_daily": 3162.3333333333,
+      "days": 30
+    },
+    {
+      "month": "2011-05",
+      "rentals": 135821,
+      "mean_daily": 4381.3225806452,
+      "days": 31
+    },
+    {
+      "month": "2011-06",
+      "rentals": 143512,
+      "mean_daily": 4783.7333333333,
+      "days": 30
+    },
+    {
+      "month": "2011-07",
+      "rentals": 141341,
+      "mean_daily": 4559.3870967742,
+      "days": 31
+    },
+    {
+      "month": "2011-08",
+      "rentals": 136691,
+      "mean_daily": 4409.3870967742,
+      "days": 31
+    },
+    {
+      "month": "2011-09",
+      "rentals": 127418,
+      "mean_daily": 4247.2666666667,
+      "days": 30
+    },
+    {
+      "month": "2011-10",
+      "rentals": 123511,
+      "mean_daily": 3984.2258064516,
+      "days": 31
+    },
+    {
+      "month": "2011-11",
+      "rentals": 102167,
+      "mean_daily": 3405.5666666667,
+      "days": 30
+    },
+    {
+      "month": "2011-12",
+      "rentals": 87323,
+      "mean_daily": 2816.8709677419,
+      "days": 31
+    },
+    {
+      "month": "2012-01",
+      "rentals": 96744,
+      "mean_daily": 3120.7741935484,
+      "days": 31
+    },
+    {
+      "month": "2012-02",
+      "rentals": 103137,
+      "mean_daily": 3556.4482758621,
+      "days": 29
+    },
+    {
+      "month": "2012-03",
+      "rentals": 164875,
+      "mean_daily": 5318.5483870968,
+      "days": 31
+    },
+    {
+      "month": "2012-04",
+      "rentals": 174224,
+      "mean_daily": 5807.4666666667,
+      "days": 30
+    },
+    {
+      "month": "2012-05",
+      "rentals": 195865,
+      "mean_daily": 6318.2258064516,
+      "days": 31
+    },
+    {
+      "month": "2012-06",
+      "rentals": 202830,
+      "mean_daily": 6761.0,
+      "days": 30
+    },
+    {
+      "month": "2012-07",
+      "rentals": 203607,
+      "mean_daily": 6567.9677419355,
+      "days": 31
+    },
+    {
+      "month": "2012-08",
+      "rentals": 214503,
+      "mean_daily": 6919.4516129032,
+      "days": 31
+    },
+    {
+      "month": "2012-09",
+      "rentals": 218573,
+      "mean_daily": 7285.7666666667,
+      "days": 30
+    },
+    {
+      "month": "2012-10",
+      "rentals": 198841,
+      "mean_daily": 6414.2258064516,
+      "days": 31
+    },
+    {
+      "month": "2012-11",
+      "rentals": 152664,
+      "mean_daily": 5088.8,
+      "days": 30
+    },
+    {
+      "month": "2012-12",
+      "rentals": 123713,
+      "mean_daily": 3990.7419354839,
+      "days": 31
+    }
+  ],
+  "seasons": [
+    {
+      "season": "Winter (1)",
+      "mean_daily": 2604.1325966851,
+      "days": 181
+    },
+    {
+      "season": "Spring (2)",
+      "mean_daily": 4992.3315217391,
+      "days": 184
+    },
+    {
+      "season": "Summer (3)",
+      "mean_daily": 5644.3031914894,
+      "days": 188
+    },
+    {
+      "season": "Autumn (4)",
+      "mean_daily": 4728.1629213483,
+      "days": 178
+    }
+  ],
+  "weather": [
+    {
+      "weathersit": 1,
+      "mean_daily": 4876.7861771058,
+      "days": 463,
+      "weather": "Clear / partly cloudy"
+    },
+    {
+      "weathersit": 2,
+      "mean_daily": 4035.8623481781,
+      "days": 247,
+      "weather": "Mist / cloudy"
+    },
+    {
+      "weathersit": 3,
+      "mean_daily": 1803.2857142857,
+      "days": 21,
+      "weather": "Light snow / rain"
+    }
+  ],
+  "workingday": [
+    {
+      "workingday": 0,
+      "mean_daily": 4330.1688311688,
+      "days": 231,
+      "segment": "Non-working day"
+    },
+    {
+      "workingday": 1,
+      "mean_daily": 4584.82,
+      "days": 500,
+      "segment": "Working day"
+    }
+  ],
+  "weekday": [
+    {
+      "weekday": 0,
+      "mean_daily": 4338.1238095238,
+      "day": "Mon"
+    },
+    {
+      "weekday": 1,
+      "mean_daily": 4510.6634615385,
+      "day": "Tue"
+    },
+    {
+      "weekday": 2,
+      "mean_daily": 4548.5384615385,
+      "day": "Wed"
+    },
+    {
+      "weekday": 3,
+      "mean_daily": 4667.2596153846,
+      "day": "Thu"
+    },
+    {
+      "weekday": 4,
+      "mean_daily": 4690.2884615385,
+      "day": "Fri"
+    },
+    {
+      "weekday": 5,
+      "mean_daily": 4550.5428571429,
+      "day": "Sat"
+    },
+    {
+      "weekday": 6,
+      "mean_daily": 4228.8285714286,
+      "day": "Sun"
+    }
+  ]
+}

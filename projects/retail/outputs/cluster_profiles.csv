@@ -1,0 +1,3 @@
+Cluster,customers,recencyDays,orders,monetary,revenue,revenueShare,customerShare,label
+0,1668,17.0,6.0,2058.17,7565611.801,0.8512922214,0.3845089903,Cluster 0: recent repeat
+1,2670,96.0,1.0,362.01,1321597.093,0.1487077786,0.6154910097,Cluster 1: lapsed one-order

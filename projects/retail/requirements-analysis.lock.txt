@@ -1,0 +1,10 @@
+# Exact scientific/runtime packages used in the measured full-data run.
+# Interpreter: CPython 3.14. Dependencies of these packages are resolved by pip.
+# Optional notebook/test tools are specified separately in requirements.txt.
+pandas==2.3.3
+numpy==2.4.1
+scikit-learn==1.9.0
+scipy==1.18.0
+requests==2.32.5
+openpyxl==3.1.5
+threadpoolctl==3.6.0

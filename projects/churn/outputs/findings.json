@@ -1,0 +1,638 @@
+{
+  "slug": "churn",
+  "title": "Customer churn, carefully evaluated",
+  "subtitle": "IBM fictional telco sample \u00b7 leakage-aware classification \u00b7 validation-frozen decisions",
+  "source": {
+    "name": "IBM Telco Customer Churn \u2014 public fictional sample",
+    "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "license": "IBM repository: Apache-2.0; no separate CSV-specific license statement found",
+    "note": "Publicly downloadable synthetic/fictional sample customers, not real operator observations. IBM documentation describes a fictional telco. Repository README licenses the code pattern under Apache-2.0; do not reinterpret that as an independently verified dataset-specific grant.",
+    "licenseUrl": "https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/LICENSE",
+    "readmeUrl": "https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/README.md#license",
+    "provenanceUrl": "https://www.ibm.com/docs/en/cognos-analytics/11.2.0?topic=samples-telco-customer-churn",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+  },
+  "generatedAt": "2026-10-28T05:14:53.273813+00:00",
+  "overview": {
+    "rows": 7043,
+    "cleanRows": 7043,
+    "features": 19,
+    "period": "Undated sample; churn label refers to last month"
+  },
+  "kpis": [
+    {
+      "label": "Sample customers",
+      "value": 7043,
+      "detail": "Public IBM fictional/synthetic sample"
+    },
+    {
+      "label": "Observed churn",
+      "value": 26.536987079369588,
+      "unit": "%",
+      "detail": "1,869 positives; full sample"
+    },
+    {
+      "label": "Test ROC AUC",
+      "value": 0.8324059004365911,
+      "detail": "Frozen model; untouched 20% test partition"
+    },
+    {
+      "label": "Test average precision",
+      "value": 0.622134294323446,
+      "detail": "Test prevalence baseline 0.265; non-interpolated AP"
+    },
+    {
+      "label": "Test recall",
+      "value": 53.20855614973262,
+      "unit": "%",
+      "detail": "Validation-selected threshold 0.495"
+    },
+    {
+      "label": "Test F1",
+      "value": 0.5702005730659025,
+      "detail": "No post-test threshold adjustment"
+    }
+  ],
+  "quality": [
+    {
+      "label": "rawRows",
+      "value": 7043
+    },
+    {
+      "label": "exactDuplicatesRemoved",
+      "value": 0
+    },
+    {
+      "label": "totalChargesBlanks",
+      "value": 11
+    },
+    {
+      "label": "blankTotalChargesAtZeroTenure",
+      "value": 11
+    },
+    {
+      "label": "cleanRows",
+      "value": 7043
+    },
+    {
+      "label": "remainingDuplicateIds",
+      "value": 0
+    },
+    {
+      "label": "missingNumericCells",
+      "value": 11
+    },
+    {
+      "label": "categoryChecksPassed",
+      "value": 17
+    },
+    {
+      "label": "inconsistentServiceRows",
+      "value": 0
+    },
+    {
+      "label": "identicalNonIdRows",
+      "value": 22
+    },
+    {
+      "label": "identicalFeatureRows",
+      "value": 40
+    }
+  ],
+  "insights": [
+    {
+      "title": "Contracts are associated with churn, not proven causes",
+      "body": "Month-to-month churn is 42.7% (3,875 sample customers), versus 2.8% on two-year contracts (1,695). Selection, tenure and service mix can confound this comparison."
+    },
+    {
+      "title": "Ranking exceeds a prevalence baseline in this sample",
+      "body": "Logistic regression wins validation AP. Frozen test AP is 0.622 versus prevalence 0.265; test ROC AUC is 0.832. This is not evidence of production retention uplift."
+    },
+    {
+      "title": "Classification trades false alarms against missed churn",
+      "body": "At threshold 0.495, frozen test precision is 61.4%, recall 53.2%; 125 false positives and 175 false negatives. An operational cutoff needs explicit cost and capacity inputs."
+    },
+    {
+      "title": "Missing bills are retained, not fabricated as zero",
+      "body": "11 blank TotalCharges values, all 11 at zero tenure, are imputed using the training-only median. Missing does not prove a zero bill."
+    }
+  ],
+  "charts": [
+    {
+      "id": "tenurebucket",
+      "title": "Churn by tenure bucket",
+      "type": "bar",
+      "xKey": "segment",
+      "yKey": "churnPct",
+      "data": [
+        {
+          "segment": "00\u201312 months",
+          "customers": 2186,
+          "churned": 1037,
+          "churnPct": 47.438243366880144
+        },
+        {
+          "segment": "13\u201324 months",
+          "customers": 1024,
+          "churned": 294,
+          "churnPct": 28.7109375
+        },
+        {
+          "segment": "25\u201348 months",
+          "customers": 1594,
+          "churned": 325,
+          "churnPct": 20.388958594730237
+        },
+        {
+          "segment": "49\u201372 months",
+          "customers": 2239,
+          "churned": 213,
+          "churnPct": 9.513175524787853
+        }
+      ],
+      "note": "Full-sample descriptive association; percentage churn; not causal. Filters change EDA only."
+    },
+    {
+      "id": "contract",
+      "title": "Churn by contract",
+      "type": "bar",
+      "xKey": "segment",
+      "yKey": "churnPct",
+      "data": [
+        {
+          "segment": "Month-to-month",
+          "customers": 3875,
+          "churned": 1655,
+          "churnPct": 42.70967741935484
+        },
+        {
+          "segment": "One year",
+          "customers": 1473,
+          "churned": 166,
+          "churnPct": 11.269517990495586
+        },
+        {
+          "segment": "Two year",
+          "customers": 1695,
+          "churned": 48,
+          "churnPct": 2.831858407079646
+        }
+      ],
+      "note": "Full-sample descriptive association; percentage churn; not causal. Filters change EDA only."
+    },
+    {
+      "id": "internetservice",
+      "title": "Churn by internet service",
+      "type": "bar",
+      "xKey": "segment",
+      "yKey": "churnPct",
+      "data": [
+        {
+          "segment": "DSL",
+          "customers": 2421,
+          "churned": 459,
+          "churnPct": 18.95910780669145
+        },
+        {
+          "segment": "Fiber optic",
+          "customers": 3096,
+          "churned": 1297,
+          "churnPct": 41.89276485788114
+        },
+        {
+          "segment": "No",
+          "customers": 1526,
+          "churned": 113,
+          "churnPct": 7.404980340760157
+        }
+      ],
+      "note": "Full-sample descriptive association; percentage churn; not causal. Filters change EDA only."
+    },
+    {
+      "id": "paymentmethod",
+      "title": "Churn by payment method",
+      "type": "bar",
+      "xKey": "segment",
+      "yKey": "churnPct",
+      "data": [
+        {
+          "segment": "Bank transfer (automatic)",
+          "customers": 1544,
+          "churned": 258,
+          "churnPct": 16.709844559585495
+        },
+        {
+          "segment": "Credit card (automatic)",
+          "customers": 1522,
+          "churned": 232,
+          "churnPct": 15.243101182654403
+        },
+        {
+          "segment": "Electronic check",
+          "customers": 2365,
+          "churned": 1071,
+          "churnPct": 45.28541226215645
+        },
+        {
+          "segment": "Mailed check",
+          "customers": 1612,
+          "churned": 308,
+          "churnPct": 19.106699751861044
+        }
+      ],
+      "note": "Full-sample descriptive association; percentage churn; not causal. Filters change EDA only."
+    },
+    {
+      "id": "confusion-matrix",
+      "title": "Frozen test classification outcomes",
+      "type": "bar",
+      "xKey": "outcome",
+      "yKey": "customers",
+      "data": [
+        {
+          "outcome": "True negative",
+          "customers": 910
+        },
+        {
+          "outcome": "False positive",
+          "customers": 125
+        },
+        {
+          "outcome": "False negative",
+          "customers": 175
+        },
+        {
+          "outcome": "True positive",
+          "customers": 199
+        }
+      ],
+      "note": "Test n=1409; threshold 0.495; rows in matrix are actual No/Yes, columns predicted No/Yes."
+    },
+    {
+      "id": "risk-buckets",
+      "title": "Observed test churn by score band",
+      "type": "bar",
+      "xKey": "bucket",
+      "yKey": "observedChurnPct",
+      "data": [
+        {
+          "bucket": "Low (<20%)",
+          "customers": 711,
+          "churned": 52,
+          "observedChurnPct": 7.313642756680731,
+          "meanPredictedPct": 6.4034675637147584
+        },
+        {
+          "bucket": "Medium (20\u2013<50%)",
+          "customers": 380,
+          "churned": 125,
+          "observedChurnPct": 32.89473684210527,
+          "meanPredictedPct": 34.147949275119274
+        },
+        {
+          "bucket": "High (\u226550%)",
+          "customers": 318,
+          "churned": 197,
+          "observedChurnPct": 61.94968553459119,
+          "meanPredictedPct": 64.39881618952876
+        }
+      ],
+      "note": "Fixed score bands, not personalized advice. Observed rates are not guaranteed future risk."
+    },
+    {
+      "id": "permutation-importance",
+      "title": "Validation permutation importance",
+      "type": "bar",
+      "xKey": "feature",
+      "yKey": "apDecrease",
+      "data": [
+        {
+          "feature": "tenure",
+          "apDecrease": 0.2757256804281317,
+          "std": 0.005573943652591687
+        },
+        {
+          "feature": "InternetService",
+          "apDecrease": 0.072461953805252,
+          "std": 0.011609394629526745
+        },
+        {
+          "feature": "Contract",
+          "apDecrease": 0.05207629421466005,
+          "std": 0.014629038087445189
+        },
+        {
+          "feature": "TotalCharges",
+          "apDecrease": 0.05207078946195905,
+          "std": 0.012823620030241515
+        },
+        {
+          "feature": "MonthlyCharges",
+          "apDecrease": 0.036442000590872325,
+          "std": 0.006743434324541235
+        },
+        {
+          "feature": "PaperlessBilling",
+          "apDecrease": 0.016060545148126826,
+          "std": 0.0045987636231028224
+        },
+        {
+          "feature": "PaymentMethod",
+          "apDecrease": 0.012137524328380911,
+          "std": 0.009063007522209152
+        },
+        {
+          "feature": "TechSupport",
+          "apDecrease": 0.011122823811437855,
+          "std": 0.007620955120248578
+        },
+        {
+          "feature": "MultipleLines",
+          "apDecrease": 0.00860033368491937,
+          "std": 0.0045104227358940185
+        },
+        {
+          "feature": "OnlineSecurity",
+          "apDecrease": 0.008503206876260983,
+          "std": 0.009399931098573568
+        }
+      ],
+      "note": "Mean validation AP decrease over five raw-column permutations; correlated features share importance."
+    },
+    {
+      "id": "model-comparison",
+      "title": "Validation model comparison",
+      "type": "bar",
+      "xKey": "model",
+      "yKey": "averagePrecision",
+      "data": [
+        {
+          "model": "Dummy (training prevalence)",
+          "averagePrecision": 0.2654364797728886
+        },
+        {
+          "model": "Logistic regression",
+          "averagePrecision": 0.6777345710832229
+        },
+        {
+          "model": "Random forest",
+          "averagePrecision": 0.6679155935503116
+        }
+      ],
+      "note": "Only validation scores select the model; no test-set model competition."
+    }
+  ],
+  "models": [
+    {
+      "name": "Dummy (training prevalence)",
+      "metrics": {
+        "rocAuc": 0.5,
+        "averagePrecision": 0.2654364797728886,
+        "prAuc": 0.6327182398864443,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.7345635202271115,
+        "brierScore": 0.19497996730765565,
+        "positiveRate": 0.2654364797728886,
+        "threshold": 0.5
+      },
+      "note": "Validation metrics at threshold 0.5 (not final test scores)."
+    },
+    {
+      "name": "Logistic regression",
+      "metrics": {
+        "rocAuc": 0.8599292154279368,
+        "averagePrecision": 0.6777345710832229,
+        "prAuc": 0.6769032906496324,
+        "precision": 0.6981132075471698,
+        "recall": 0.5935828877005348,
+        "f1": 0.6416184971098265,
+        "accuracy": 0.8239886444286728,
+        "brierScore": 0.13031654104083498,
+        "positiveRate": 0.2654364797728886,
+        "threshold": 0.5
+      },
+      "note": "Validation metrics at threshold 0.5 (not final test scores). Selected by validation AP."
+    },
+    {
+      "name": "Random forest",
+      "metrics": {
+        "rocAuc": 0.854553204681082,
+        "averagePrecision": 0.6679155935503116,
+        "prAuc": 0.6668054734516198,
+        "precision": 0.6902985074626866,
+        "recall": 0.4946524064171123,
+        "f1": 0.5763239875389408,
+        "accuracy": 0.8069552874378992,
+        "brierScore": 0.13206628006143947,
+        "positiveRate": 0.2654364797728886,
+        "threshold": 0.5
+      },
+      "note": "Validation metrics at threshold 0.5 (not final test scores)."
+    },
+    {
+      "name": "Logistic regression \u2014 frozen test",
+      "metrics": {
+        "rocAuc": 0.8324059004365911,
+        "averagePrecision": 0.622134294323446,
+        "prAuc": 0.6210808022416952,
+        "precision": 0.6141975308641975,
+        "recall": 0.5320855614973262,
+        "f1": 0.5702005730659025,
+        "accuracy": 0.78708303761533,
+        "brierScore": 0.14144688142966003,
+        "positiveRate": 0.2654364797728886,
+        "threshold": 0.495
+      },
+      "note": "Only selected model evaluated on test; validation-only F1 threshold 0.495."
+    }
+  ],
+  "methodology": [
+    "Download IBM CSV with timeout; reuse local cache only after SHA-256 verification (16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91). Seed 42; log exact runtime package versions and split index hashes.",
+    "Validate exact schema, allowed categorical values, consistent phone/internet service markers, finite nonnegative numeric values and integer tenure 0\u201372. Strip whitespace, remove exact duplicate rows, fail on conflicting duplicate/missing IDs.",
+    "Blank TotalCharges become missing, not zero. Retain all valid customers; fit median imputation and numeric standardization on training only. One-hot encoding learns training categories; unseen categories are ignored at transform time.",
+    "Exclude customerID and target from 19 features. Stratified train/validation/test 60/20/20 by row, with disjoint indices. Fit preprocessing and models only on train, without resampling or class weighting.",
+    "Compare training-prevalence dummy, logistic regression and fixed random forest by validation average precision (AP). AP baseline is the evaluation set's positive prevalence; accuracy alone is misleading under imbalance.",
+    "Choose the winning model by validation AP, then maximize validation F1 on a prespecified 181-point threshold grid .05\u2013.95; highest threshold wins ties. Do not refit or tune using test.",
+    "Freeze model and threshold; produce one test probability vector. Report ROC AUC, non-interpolated AP, trapezoidal PR AUC, precision, recall, F1, accuracy, Brier score and confusion matrix. AP and trapezoidal PR AUC are not interchangeable.",
+    "Compute raw-feature permutation importance only on validation (five repeats, AP decrease). Correlated predictors share signal; decreases can be negative and are not causal effects.",
+    "Aggregate full-sample EDA after selection; fixed test risk bands compare mean score with observed churn. Dashboard EDA filters never retrain models or change held-out scores."
+  ],
+  "limitations": [
+    "IBM fictional/synthetic sample customers; public source does not establish real operator observational provenance. Educational portfolio demonstration, not a client deployment.",
+    "No snapshot dates or longitudinal history: random stratified holdout, not an out-of-time forecast. Service variables may be contemporaneous with last-month churn; operational timing must be audited before deployment.",
+    "No causal identification or retention experiment. Contract, tenure and service associations do not prove reasons for churn or the effect of an intervention.",
+    "One seeded split and a small fixed model comparison; no nested cross-validation, uncertainty intervals, external validation, drift monitoring or demonstrated business ROI.",
+    "Distinct customer IDs can share identical coarse feature profiles; retained as different sample customers, not deduplicated as entities. This row-level split does not guarantee disjoint feature signatures or unseen-household generalization.",
+    "F1 threshold ignores intervention cost, customer value and capacity. Probabilities are uncalibrated; fixed risk bands are descriptive, not production action rules.",
+    "Gender and senior-citizen attributes are included in this teaching benchmark. Group metrics are exploratory, small-sample and not a fairness certification; assess legal basis, proxy effects, intersectional disparities and exclusion sensitivity before any operational use.",
+    "IBM repository states Apache-2.0 for the code pattern; no independent CSV-specific license statement found. Reuse must preserve attribution and verify any applicable data rights."
+  ],
+  "evaluation": {
+    "selectedModel": "Logistic regression",
+    "selectionMetric": "validation average precision",
+    "threshold": 0.495,
+    "thresholdObjective": "validation F1; highest-threshold tie-break",
+    "testRows": 1409,
+    "featureColumns": [
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "tenure",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "splitSummary": [
+      {
+        "split": "train",
+        "rows": 4225,
+        "positiveRows": 1121,
+        "churnPct": 26.532544378698226,
+        "indexSha256": "e9ae46088114711905541a5afbc382c635ac8560ec4aa24e437fabc6e352669e"
+      },
+      {
+        "split": "validation",
+        "rows": 1409,
+        "positiveRows": 374,
+        "churnPct": 26.54364797728886,
+        "indexSha256": "27b645dca844f24f000a2d80e089d13b0bd7de66a086d8673eb398b53ca6e040"
+      },
+      {
+        "split": "test",
+        "rows": 1409,
+        "positiveRows": 374,
+        "churnPct": 26.54364797728886,
+        "indexSha256": "6241dd42e1c48ea31df1bcf596ef475455b8e01fe8c7c17a4294f2955919d2ab"
+      }
+    ],
+    "validationAtFrozenThreshold": {
+      "rocAuc": 0.8599292154279368,
+      "averagePrecision": 0.6777345710832229,
+      "prAuc": 0.6769032906496324,
+      "precision": 0.7018633540372671,
+      "recall": 0.6042780748663101,
+      "f1": 0.6494252873563219,
+      "accuracy": 0.8268275372604684,
+      "brierScore": 0.13031654104083498,
+      "positiveRate": 0.2654364797728886,
+      "threshold": 0.495,
+      "confusionMatrix": [
+        [
+          939,
+          96
+        ],
+        [
+          148,
+          226
+        ]
+      ]
+    },
+    "test": {
+      "rocAuc": 0.8324059004365911,
+      "averagePrecision": 0.622134294323446,
+      "prAuc": 0.6210808022416952,
+      "precision": 0.6141975308641975,
+      "recall": 0.5320855614973262,
+      "f1": 0.5702005730659025,
+      "accuracy": 0.78708303761533,
+      "brierScore": 0.14144688142966003,
+      "positiveRate": 0.2654364797728886,
+      "threshold": 0.495,
+      "confusionMatrix": [
+        [
+          910,
+          125
+        ],
+        [
+          175,
+          199
+        ]
+      ]
+    },
+    "confusionMatrixLabels": {
+      "rows": [
+        "Actual No",
+        "Actual Yes"
+      ],
+      "columns": [
+        "Predicted No",
+        "Predicted Yes"
+      ]
+    },
+    "fairnessExploratoryTest": [
+      {
+        "attribute": "gender",
+        "group": "Female",
+        "rows": 714,
+        "precision": 0.592391304347826,
+        "recall": 0.5265700483091788,
+        "f1": 0.5575447570332481,
+        "positiveRate": 0.28991596638655465
+      },
+      {
+        "attribute": "gender",
+        "group": "Male",
+        "rows": 695,
+        "precision": 0.6428571428571429,
+        "recall": 0.5389221556886228,
+        "f1": 0.5863192182410424,
+        "positiveRate": 0.24028776978417266
+      },
+      {
+        "attribute": "SeniorCitizen",
+        "group": "0",
+        "rows": 1170,
+        "precision": 0.6098654708520179,
+        "recall": 0.5,
+        "f1": 0.5494949494949495,
+        "positiveRate": 0.23247863247863249
+      },
+      {
+        "attribute": "SeniorCitizen",
+        "group": "1",
+        "rows": 239,
+        "precision": 0.6237623762376238,
+        "recall": 0.6176470588235294,
+        "f1": 0.6206896551724138,
+        "positiveRate": 0.42677824267782427
+      }
+    ],
+    "riskBuckets": [
+      {
+        "bucket": "Low (<20%)",
+        "customers": 711,
+        "churned": 52,
+        "observedChurnPct": 7.313642756680731,
+        "meanPredictedPct": 6.4034675637147584
+      },
+      {
+        "bucket": "Medium (20\u2013<50%)",
+        "customers": 380,
+        "churned": 125,
+        "observedChurnPct": 32.89473684210527,
+        "meanPredictedPct": 34.147949275119274
+      },
+      {
+        "bucket": "High (\u226550%)",
+        "customers": 318,
+        "churned": 197,
+        "observedChurnPct": 61.94968553459119,
+        "meanPredictedPct": 64.39881618952876
+      }
+    ]
+  }
+}

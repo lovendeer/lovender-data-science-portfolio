@@ -1,0 +1,71 @@
+{
+  "source": {
+    "name": "IBM Telco Customer Churn \u2014 public fictional sample",
+    "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "license": "IBM repository: Apache-2.0; no separate CSV-specific license statement found",
+    "note": "Publicly downloadable synthetic/fictional sample customers, not real operator observations. IBM documentation describes a fictional telco. Repository README licenses the code pattern under Apache-2.0; do not reinterpret that as an independently verified dataset-specific grant.",
+    "licenseUrl": "https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/LICENSE",
+    "readmeUrl": "https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/README.md#license",
+    "provenanceUrl": "https://www.ibm.com/docs/en/cognos-analytics/11.2.0?topic=samples-telco-customer-churn",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+  },
+  "bytes": 970457,
+  "seed": 42,
+  "runtime": {
+    "python": "3.14.0",
+    "numpy": "2.4.1",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0"
+  },
+  "cleaning": {
+    "rawRows": 7043,
+    "exactDuplicatesRemoved": 0,
+    "totalChargesBlanks": 11,
+    "blankTotalChargesAtZeroTenure": 11,
+    "cleanRows": 7043,
+    "remainingDuplicateIds": 0,
+    "missingNumericCells": 11,
+    "categoryChecksPassed": 17,
+    "inconsistentServiceRows": 0,
+    "identicalNonIdRows": 22,
+    "identicalFeatureRows": 40
+  },
+  "splits": [
+    {
+      "split": "train",
+      "rows": 4225,
+      "positiveRows": 1121,
+      "churnPct": 26.532544378698226,
+      "indexSha256": "e9ae46088114711905541a5afbc382c635ac8560ec4aa24e437fabc6e352669e"
+    },
+    {
+      "split": "validation",
+      "rows": 1409,
+      "positiveRows": 374,
+      "churnPct": 26.54364797728886,
+      "indexSha256": "27b645dca844f24f000a2d80e089d13b0bd7de66a086d8673eb398b53ca6e040"
+    },
+    {
+      "split": "test",
+      "rows": 1409,
+      "positiveRows": 374,
+      "churnPct": 26.54364797728886,
+      "indexSha256": "6241dd42e1c48ea31df1bcf596ef475455b8e01fe8c7c17a4294f2955919d2ab"
+    }
+  ],
+  "hyperparameters": {
+    "logistic": {
+      "C": 1.0,
+      "max_iter": 2000
+    },
+    "randomForest": {
+      "n_estimators": 250,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt"
+    }
+  },
+  "selectedModel": "Logistic regression",
+  "threshold": 0.495,
+  "trainingTotalChargesMedian": 1373.625
+}

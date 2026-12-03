@@ -1,0 +1,1718 @@
+{
+  "slug": "mobility",
+  "title": "Urban mobility demand",
+  "subtitle": "When a city rides \u2014 and what yesterday can tell us about tomorrow",
+  "source": {
+    "name": "UCI Bike Sharing \u00b7 Capital Bikeshare",
+    "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "license": "CC BY 4.0",
+    "note": "Fanaee-T, H. (2013), Bike Sharing, UCI Machine Learning Repository. DOI: 10.24432/C5W894. Daily and hourly records, 2011\u20132012. Download provenance: Pinned third-party mirror of UCI CSVs; locally assembled cache ZIP, not official archive bytes"
+  },
+  "generatedAt": "2026-10-28T05:14:48.517650+00:00",
+  "overview": {
+    "rows": 17379,
+    "cleanRows": 17379,
+    "features": 21,
+    "period": "2011-01-01 to 2012-12-31",
+    "dailyRows": 731
+  },
+  "kpis": [
+    {
+      "label": "Recorded rentals",
+      "value": 3292679,
+      "unit": "rides",
+      "detail": "731 daily totals across 2011\u20132012"
+    },
+    {
+      "label": "Next-day forecast MAE",
+      "value": 908.45,
+      "unit": "rides/day",
+      "detail": "Ridge regression; 141 holdout days"
+    },
+    {
+      "label": "MAE vs weekly naive",
+      "value": 25.75,
+      "unit": "% reduction",
+      "detail": "Holdout comparison; not a causal business impact"
+    },
+    {
+      "label": "Working-day peak",
+      "value": 17,
+      "unit": ":00",
+      "detail": "Mean rentals per observed hour"
+    }
+  ],
+  "quality": [
+    {
+      "label": "daily raw rows",
+      "value": 731
+    },
+    {
+      "label": "hourly raw rows",
+      "value": 17379
+    },
+    {
+      "label": "daily missing cells",
+      "value": 0
+    },
+    {
+      "label": "hourly missing cells",
+      "value": 0
+    },
+    {
+      "label": "daily exact duplicates",
+      "value": 0
+    },
+    {
+      "label": "hourly exact duplicates",
+      "value": 0
+    },
+    {
+      "label": "daily invalid dates",
+      "value": 0
+    },
+    {
+      "label": "hourly invalid dates",
+      "value": 0
+    },
+    {
+      "label": "daily duplicate dates",
+      "value": 0
+    },
+    {
+      "label": "hourly duplicate timestamps",
+      "value": 0
+    },
+    {
+      "label": "daily negative counts",
+      "value": 0
+    },
+    {
+      "label": "hourly negative counts",
+      "value": 0
+    },
+    {
+      "label": "daily component mismatches",
+      "value": 0
+    },
+    {
+      "label": "hourly component mismatches",
+      "value": 0
+    },
+    {
+      "label": "invalid hour values",
+      "value": 0
+    },
+    {
+      "label": "daily weather out of range",
+      "value": 0
+    },
+    {
+      "label": "hourly weather out of range",
+      "value": 0
+    },
+    {
+      "label": "daily normalized weather out of range",
+      "value": 0
+    },
+    {
+      "label": "missing daily dates",
+      "value": 0
+    },
+    {
+      "label": "expected hour slots",
+      "value": 17544
+    },
+    {
+      "label": "missing hour slots",
+      "value": 165
+    },
+    {
+      "label": "daily hourly total mismatches",
+      "value": 0
+    },
+    {
+      "label": "daily clean rows",
+      "value": 731
+    },
+    {
+      "label": "hourly clean rows",
+      "value": 17379
+    },
+    {
+      "label": "rows removed",
+      "value": 0
+    },
+    {
+      "label": "cells imputed",
+      "value": 0
+    },
+    {
+      "label": "missing hours imputed",
+      "value": 0
+    }
+  ],
+  "insights": [
+    {
+      "title": "Different rhythms, similar daily totals",
+      "body": "Working-day hourly demand peaks at 17:00; non-working demand peaks at 13:00. Time-of-day planning matters beyond daily volume."
+    },
+    {
+      "title": "History helps, but shocks remain",
+      "body": "Training CV selects Ridge regression. Its holdout MAE is 908.4 rides/day versus 1223.4 for weekly naive (25.7% reduction)."
+    },
+    {
+      "title": "Weather is association, not foresight",
+      "body": "Same-day weather profiles and Pearson correlations describe the data only. Using observed target-day weather in a day-ahead forecast would overstate what an operator knew."
+    }
+  ],
+  "charts": [
+    {
+      "id": "monthly-demand",
+      "title": "Daily demand across two years",
+      "type": "line",
+      "xKey": "month",
+      "yKey": "mean_daily",
+      "data": [
+        {
+          "month": "2011-01",
+          "rentals": 38189,
+          "mean_daily": 1231.9032258065,
+          "days": 31
+        },
+        {
+          "month": "2011-02",
+          "rentals": 48215,
+          "mean_daily": 1721.9642857143,
+          "days": 28
+        },
+        {
+          "month": "2011-03",
+          "rentals": 64045,
+          "mean_daily": 2065.9677419355,
+          "days": 31
+        },
+        {
+          "month": "2011-04",
+          "rentals": 94870,
+          "mean_daily": 3162.3333333333,
+          "days": 30
+        },
+        {
+          "month": "2011-05",
+          "rentals": 135821,
+          "mean_daily": 4381.3225806452,
+          "days": 31
+        },
+        {
+          "month": "2011-06",
+          "rentals": 143512,
+          "mean_daily": 4783.7333333333,
+          "days": 30
+        },
+        {
+          "month": "2011-07",
+          "rentals": 141341,
+          "mean_daily": 4559.3870967742,
+          "days": 31
+        },
+        {
+          "month": "2011-08",
+          "rentals": 136691,
+          "mean_daily": 4409.3870967742,
+          "days": 31
+        },
+        {
+          "month": "2011-09",
+          "rentals": 127418,
+          "mean_daily": 4247.2666666667,
+          "days": 30
+        },
+        {
+          "month": "2011-10",
+          "rentals": 123511,
+          "mean_daily": 3984.2258064516,
+          "days": 31
+        },
+        {
+          "month": "2011-11",
+          "rentals": 102167,
+          "mean_daily": 3405.5666666667,
+          "days": 30
+        },
+        {
+          "month": "2011-12",
+          "rentals": 87323,
+          "mean_daily": 2816.8709677419,
+          "days": 31
+        },
+        {
+          "month": "2012-01",
+          "rentals": 96744,
+          "mean_daily": 3120.7741935484,
+          "days": 31
+        },
+        {
+          "month": "2012-02",
+          "rentals": 103137,
+          "mean_daily": 3556.4482758621,
+          "days": 29
+        },
+        {
+          "month": "2012-03",
+          "rentals": 164875,
+          "mean_daily": 5318.5483870968,
+          "days": 31
+        },
+        {
+          "month": "2012-04",
+          "rentals": 174224,
+          "mean_daily": 5807.4666666667,
+          "days": 30
+        },
+        {
+          "month": "2012-05",
+          "rentals": 195865,
+          "mean_daily": 6318.2258064516,
+          "days": 31
+        },
+        {
+          "month": "2012-06",
+          "rentals": 202830,
+          "mean_daily": 6761.0,
+          "days": 30
+        },
+        {
+          "month": "2012-07",
+          "rentals": 203607,
+          "mean_daily": 6567.9677419355,
+          "days": 31
+        },
+        {
+          "month": "2012-08",
+          "rentals": 214503,
+          "mean_daily": 6919.4516129032,
+          "days": 31
+        },
+        {
+          "month": "2012-09",
+          "rentals": 218573,
+          "mean_daily": 7285.7666666667,
+          "days": 30
+        },
+        {
+          "month": "2012-10",
+          "rentals": 198841,
+          "mean_daily": 6414.2258064516,
+          "days": 31
+        },
+        {
+          "month": "2012-11",
+          "rentals": 152664,
+          "mean_daily": 5088.8,
+          "days": 30
+        },
+        {
+          "month": "2012-12",
+          "rentals": 123713,
+          "mean_daily": 3990.7419354839,
+          "days": 31
+        }
+      ],
+      "note": "Monthly mean daily rentals; totals and sample sizes also retained."
+    },
+    {
+      "id": "hourly-workingday",
+      "title": "Commute peaks versus leisure demand",
+      "type": "line",
+      "xKey": "hour",
+      "yKey": "Working day",
+      "series": [
+        "Working day",
+        "Non-working day"
+      ],
+      "data": [
+        {
+          "hour": 0,
+          "Non-working day": 90.8,
+          "Working day": 36.7862903226
+        },
+        {
+          "hour": 1,
+          "Non-working day": 69.5086956522,
+          "Working day": 16.5526315789
+        },
+        {
+          "hour": 2,
+          "Non-working day": 53.1710526316,
+          "Working day": 8.6837782341
+        },
+        {
+          "hour": 3,
+          "Non-working day": 25.7753303965,
+          "Working day": 4.9425531915
+        },
+        {
+          "hour": 4,
+          "Non-working day": 8.2643171806,
+          "Working day": 5.429787234
+        },
+        {
+          "hour": 5,
+          "Non-working day": 8.6891891892,
+          "Working day": 24.9131313131
+        },
+        {
+          "hour": 6,
+          "Non-working day": 18.7423580786,
+          "Working day": 102.5
+        },
+        {
+          "hour": 7,
+          "Non-working day": 43.4069264069,
+          "Working day": 290.6129032258
+        },
+        {
+          "hour": 8,
+          "Non-working day": 105.6536796537,
+          "Working day": 477.0060483871
+        },
+        {
+          "hour": 9,
+          "Non-working day": 171.6233766234,
+          "Working day": 241.5181451613
+        },
+        {
+          "hour": 10,
+          "Non-working day": 255.9090909091,
+          "Working day": 135.3669354839
+        },
+        {
+          "hour": 11,
+          "Non-working day": 315.316017316,
+          "Working day": 158.2298387097
+        },
+        {
+          "hour": 12,
+          "Non-working day": 366.2597402597,
+          "Working day": 200.8209255533
+        },
+        {
+          "hour": 13,
+          "Non-working day": 372.7316017316,
+          "Working day": 198.4297188755
+        },
+        {
+          "hour": 14,
+          "Non-working day": 364.645021645,
+          "Working day": 183.5722891566
+        },
+        {
+          "hour": 15,
+          "Non-working day": 358.8138528139,
+          "Working day": 201.3313253012
+        },
+        {
+          "hour": 16,
+          "Non-working day": 352.7272727273,
+          "Working day": 293.122244489
+        },
+        {
+          "hour": 17,
+          "Non-working day": 323.5497835498,
+          "Working day": 525.2905811623
+        },
+        {
+          "hour": 18,
+          "Non-working day": 281.0565217391,
+          "Working day": 492.2269076305
+        },
+        {
+          "hour": 19,
+          "Non-working day": 231.6739130435,
+          "Working day": 348.4016064257
+        },
+        {
+          "hour": 20,
+          "Non-working day": 174.7391304348,
+          "Working day": 249.718875502
+        },
+        {
+          "hour": 21,
+          "Non-working day": 142.0608695652,
+          "Working day": 186.2871485944
+        },
+        {
+          "hour": 22,
+          "Non-working day": 116.0608695652,
+          "Working day": 138.3895582329
+        },
+        {
+          "hour": 23,
+          "Non-working day": 85.9304347826,
+          "Working day": 88.7088353414
+        }
+      ],
+      "note": "Mean rentals per observed hour. Missing hour slots are not zero-filled."
+    },
+    {
+      "id": "season-demand",
+      "title": "Demand by dataset season",
+      "type": "bar",
+      "xKey": "season",
+      "yKey": "mean_daily",
+      "data": [
+        {
+          "season": "Winter (1)",
+          "mean_daily": 2604.1325966851,
+          "days": 181
+        },
+        {
+          "season": "Spring (2)",
+          "mean_daily": 4992.3315217391,
+          "days": 184
+        },
+        {
+          "season": "Summer (3)",
+          "mean_daily": 5644.3031914894,
+          "days": 188
+        },
+        {
+          "season": "Autumn (4)",
+          "mean_daily": 4728.1629213483,
+          "days": 178
+        }
+      ],
+      "note": "Codes follow current UCI metadata and calendar boundaries: 1 winter, 2 spring, 3 summer, 4 autumn. Archive Readme labels disagree; descriptive, not causal."
+    },
+    {
+      "id": "weather-demand",
+      "title": "Observed weather and same-day demand",
+      "type": "bar",
+      "xKey": "weather",
+      "yKey": "mean_daily",
+      "data": [
+        {
+          "weathersit": 1,
+          "mean_daily": 4876.7861771058,
+          "days": 463,
+          "weather": "Clear / partly cloudy"
+        },
+        {
+          "weathersit": 2,
+          "mean_daily": 4035.8623481781,
+          "days": 247,
+          "weather": "Mist / cloudy"
+        },
+        {
+          "weathersit": 3,
+          "mean_daily": 1803.2857142857,
+          "days": 21,
+          "weather": "Light snow / rain"
+        }
+      ],
+      "note": "EDA only. Weather is observed on the target day and excluded from forecasts. No daily category 4 observations."
+    },
+    {
+      "id": "weekday-demand",
+      "title": "Mean daily rentals by weekday",
+      "type": "bar",
+      "xKey": "day",
+      "yKey": "mean_daily",
+      "data": [
+        {
+          "weekday": 0,
+          "mean_daily": 4338.1238095238,
+          "day": "Mon"
+        },
+        {
+          "weekday": 1,
+          "mean_daily": 4510.6634615385,
+          "day": "Tue"
+        },
+        {
+          "weekday": 2,
+          "mean_daily": 4548.5384615385,
+          "day": "Wed"
+        },
+        {
+          "weekday": 3,
+          "mean_daily": 4667.2596153846,
+          "day": "Thu"
+        },
+        {
+          "weekday": 4,
+          "mean_daily": 4690.2884615385,
+          "day": "Fri"
+        },
+        {
+          "weekday": 5,
+          "mean_daily": 4550.5428571429,
+          "day": "Sat"
+        },
+        {
+          "weekday": 6,
+          "mean_daily": 4228.8285714286,
+          "day": "Sun"
+        }
+      ]
+    },
+    {
+      "id": "workingday-demand",
+      "title": "Working-day daily totals",
+      "type": "bar",
+      "xKey": "segment",
+      "yKey": "mean_daily",
+      "data": [
+        {
+          "workingday": 0,
+          "mean_daily": 4330.1688311688,
+          "days": 231,
+          "segment": "Non-working day"
+        },
+        {
+          "workingday": 1,
+          "mean_daily": 4584.82,
+          "days": 500,
+          "segment": "Working day"
+        }
+      ]
+    },
+    {
+      "id": "correlations",
+      "title": "Same-day Pearson correlations with demand",
+      "type": "bar",
+      "xKey": "feature",
+      "yKey": "correlation",
+      "data": [
+        {
+          "feature": "temp",
+          "correlation": 0.627494009
+        },
+        {
+          "feature": "atemp",
+          "correlation": 0.6310656998
+        },
+        {
+          "feature": "hum",
+          "correlation": -0.1006585621
+        },
+        {
+          "feature": "windspeed",
+          "correlation": -0.2345449974
+        },
+        {
+          "feature": "workingday",
+          "correlation": 0.0611560631
+        }
+      ],
+      "note": "Full-period descriptive associations, not predictive importances or causal estimates."
+    },
+    {
+      "id": "forecast-holdout",
+      "title": "Rolling next-day forecast \u00b7 untouched holdout",
+      "type": "line",
+      "xKey": "date",
+      "yKey": "actual",
+      "series": [
+        "actual",
+        "predicted",
+        "seasonal_naive"
+      ],
+      "data": [
+        {
+          "date": "2012-08-13",
+          "actual": 6883,
+          "predicted": 6519.4393234591,
+          "seasonal_naive": 7013.0
+        },
+        {
+          "date": "2012-08-14",
+          "actual": 6784,
+          "predicted": 6726.9863088397,
+          "seasonal_naive": 7273.0
+        },
+        {
+          "date": "2012-08-15",
+          "actual": 7347,
+          "predicted": 6514.3604880941,
+          "seasonal_naive": 7534.0
+        },
+        {
+          "date": "2012-08-16",
+          "actual": 7605,
+          "predicted": 6802.4296202597,
+          "seasonal_naive": 7286.0
+        },
+        {
+          "date": "2012-08-17",
+          "actual": 7148,
+          "predicted": 6779.9087188096,
+          "seasonal_naive": 5786.0
+        },
+        {
+          "date": "2012-08-18",
+          "actual": 7865,
+          "predicted": 6508.0607582945,
+          "seasonal_naive": 6299.0
+        },
+        {
+          "date": "2012-08-19",
+          "actual": 4549,
+          "predicted": 6728.0983666953,
+          "seasonal_naive": 6544.0
+        },
+        {
+          "date": "2012-08-20",
+          "actual": 6530,
+          "predicted": 6272.9669359112,
+          "seasonal_naive": 6883.0
+        },
+        {
+          "date": "2012-08-21",
+          "actual": 7006,
+          "predicted": 6706.0950557531,
+          "seasonal_naive": 6784.0
+        },
+        {
+          "date": "2012-08-22",
+          "actual": 7375,
+          "predicted": 6842.3264318031,
+          "seasonal_naive": 7347.0
+        },
+        {
+          "date": "2012-08-23",
+          "actual": 7765,
+          "predicted": 6985.5380617246,
+          "seasonal_naive": 7605.0
+        },
+        {
+          "date": "2012-08-24",
+          "actual": 7582,
+          "predicted": 6989.378557087,
+          "seasonal_naive": 7148.0
+        },
+        {
+          "date": "2012-08-25",
+          "actual": 6053,
+          "predicted": 6954.5694980845,
+          "seasonal_naive": 7865.0
+        },
+        {
+          "date": "2012-08-26",
+          "actual": 5255,
+          "predicted": 6350.0246608365,
+          "seasonal_naive": 4549.0
+        },
+        {
+          "date": "2012-08-27",
+          "actual": 6917,
+          "predicted": 6233.5244827988,
+          "seasonal_naive": 6530.0
+        },
+        {
+          "date": "2012-08-28",
+          "actual": 7040,
+          "predicted": 6699.7388139662,
+          "seasonal_naive": 7006.0
+        },
+        {
+          "date": "2012-08-29",
+          "actual": 7697,
+          "predicted": 6736.7094806483,
+          "seasonal_naive": 7375.0
+        },
+        {
+          "date": "2012-08-30",
+          "actual": 7713,
+          "predicted": 7042.8783786823,
+          "seasonal_naive": 7765.0
+        },
+        {
+          "date": "2012-08-31",
+          "actual": 7350,
+          "predicted": 7005.0378993138,
+          "seasonal_naive": 7582.0
+        },
+        {
+          "date": "2012-09-01",
+          "actual": 6140,
+          "predicted": 6809.7938173285,
+          "seasonal_naive": 6053.0
+        },
+        {
+          "date": "2012-09-02",
+          "actual": 5810,
+          "predicted": 6123.2146171626,
+          "seasonal_naive": 5255.0
+        },
+        {
+          "date": "2012-09-03",
+          "actual": 6034,
+          "predicted": 6062.4633780066,
+          "seasonal_naive": 6917.0
+        },
+        {
+          "date": "2012-09-04",
+          "actual": 6864,
+          "predicted": 6487.3010542175,
+          "seasonal_naive": 7040.0
+        },
+        {
+          "date": "2012-09-05",
+          "actual": 7112,
+          "predicted": 6592.3894051156,
+          "seasonal_naive": 7697.0
+        },
+        {
+          "date": "2012-09-06",
+          "actual": 6203,
+          "predicted": 6788.5480869416,
+          "seasonal_naive": 7713.0
+        },
+        {
+          "date": "2012-09-07",
+          "actual": 7504,
+          "predicted": 6355.2675667205,
+          "seasonal_naive": 7350.0
+        },
+        {
+          "date": "2012-09-08",
+          "actual": 5976,
+          "predicted": 6483.4112637896,
+          "seasonal_naive": 6140.0
+        },
+        {
+          "date": "2012-09-09",
+          "actual": 8227,
+          "predicted": 6058.7213046911,
+          "seasonal_naive": 5810.0
+        },
+        {
+          "date": "2012-09-10",
+          "actual": 7525,
+          "predicted": 6797.0288500456,
+          "seasonal_naive": 6034.0
+        },
+        {
+          "date": "2012-09-11",
+          "actual": 7767,
+          "predicted": 6911.0248165203,
+          "seasonal_naive": 6864.0
+        },
+        {
+          "date": "2012-09-12",
+          "actual": 7870,
+          "predicted": 6905.0651426725,
+          "seasonal_naive": 7112.0
+        },
+        {
+          "date": "2012-09-13",
+          "actual": 7804,
+          "predicted": 7097.0266959791,
+          "seasonal_naive": 6203.0
+        },
+        {
+          "date": "2012-09-14",
+          "actual": 8009,
+          "predicted": 7026.9472362449,
+          "seasonal_naive": 7504.0
+        },
+        {
+          "date": "2012-09-15",
+          "actual": 8714,
+          "predicted": 6978.0864499401,
+          "seasonal_naive": 5976.0
+        },
+        {
+          "date": "2012-09-16",
+          "actual": 7333,
+          "predicted": 6815.8612269576,
+          "seasonal_naive": 8227.0
+        },
+        {
+          "date": "2012-09-17",
+          "actual": 6869,
+          "predicted": 6786.0022184405,
+          "seasonal_naive": 7525.0
+        },
+        {
+          "date": "2012-09-18",
+          "actual": 4073,
+          "predicted": 6837.1643590485,
+          "seasonal_naive": 7767.0
+        },
+        {
+          "date": "2012-09-19",
+          "actual": 7591,
+          "predicted": 6241.7783522988,
+          "seasonal_naive": 7870.0
+        },
+        {
+          "date": "2012-09-20",
+          "actual": 7720,
+          "predicted": 7001.2175364469,
+          "seasonal_naive": 7804.0
+        },
+        {
+          "date": "2012-09-21",
+          "actual": 8167,
+          "predicted": 7218.3621388536,
+          "seasonal_naive": 8009.0
+        },
+        {
+          "date": "2012-09-22",
+          "actual": 8395,
+          "predicted": 7114.2632469076,
+          "seasonal_naive": 8714.0
+        },
+        {
+          "date": "2012-09-23",
+          "actual": 7907,
+          "predicted": 7075.7845513525,
+          "seasonal_naive": 7333.0
+        },
+        {
+          "date": "2012-09-24",
+          "actual": 7436,
+          "predicted": 7169.6946728634,
+          "seasonal_naive": 6869.0
+        },
+        {
+          "date": "2012-09-25",
+          "actual": 7538,
+          "predicted": 7110.6747505855,
+          "seasonal_naive": 4073.0
+        },
+        {
+          "date": "2012-09-26",
+          "actual": 7733,
+          "predicted": 6892.5773091087,
+          "seasonal_naive": 7591.0
+        },
+        {
+          "date": "2012-09-27",
+          "actual": 7393,
+          "predicted": 7077.5602755488,
+          "seasonal_naive": 7720.0
+        },
+        {
+          "date": "2012-09-28",
+          "actual": 7415,
+          "predicted": 6964.1284895966,
+          "seasonal_naive": 8167.0
+        },
+        {
+          "date": "2012-09-29",
+          "actual": 8555,
+          "predicted": 6809.829015805,
+          "seasonal_naive": 8395.0
+        },
+        {
+          "date": "2012-09-30",
+          "actual": 6889,
+          "predicted": 6869.3521890039,
+          "seasonal_naive": 7907.0
+        },
+        {
+          "date": "2012-10-01",
+          "actual": 6778,
+          "predicted": 6637.3103121439,
+          "seasonal_naive": 7436.0
+        },
+        {
+          "date": "2012-10-02",
+          "actual": 4639,
+          "predicted": 6600.5079388629,
+          "seasonal_naive": 7538.0
+        },
+        {
+          "date": "2012-10-03",
+          "actual": 7572,
+          "predicted": 6266.3269753339,
+          "seasonal_naive": 7733.0
+        },
+        {
+          "date": "2012-10-04",
+          "actual": 7328,
+          "predicted": 6875.2096844457,
+          "seasonal_naive": 7393.0
+        },
+        {
+          "date": "2012-10-05",
+          "actual": 8156,
+          "predicted": 7033.2717250708,
+          "seasonal_naive": 7415.0
+        },
+        {
+          "date": "2012-10-06",
+          "actual": 7965,
+          "predicted": 7101.6748624182,
+          "seasonal_naive": 8555.0
+        },
+        {
+          "date": "2012-10-07",
+          "actual": 3510,
+          "predicted": 7036.4825013185,
+          "seasonal_naive": 6889.0
+        },
+        {
+          "date": "2012-10-08",
+          "actual": 5478,
+          "predicted": 5865.9450537628,
+          "seasonal_naive": 6778.0
+        },
+        {
+          "date": "2012-10-09",
+          "actual": 6392,
+          "predicted": 6361.9659196676,
+          "seasonal_naive": 4639.0
+        },
+        {
+          "date": "2012-10-10",
+          "actual": 7691,
+          "predicted": 6597.0998556621,
+          "seasonal_naive": 7572.0
+        },
+        {
+          "date": "2012-10-11",
+          "actual": 7570,
+          "predicted": 7045.7418625375,
+          "seasonal_naive": 7328.0
+        },
+        {
+          "date": "2012-10-12",
+          "actual": 7282,
+          "predicted": 7088.2302359516,
+          "seasonal_naive": 8156.0
+        },
+        {
+          "date": "2012-10-13",
+          "actual": 7109,
+          "predicted": 6994.4129931626,
+          "seasonal_naive": 7965.0
+        },
+        {
+          "date": "2012-10-14",
+          "actual": 6639,
+          "predicted": 6472.2080668346,
+          "seasonal_naive": 3510.0
+        },
+        {
+          "date": "2012-10-15",
+          "actual": 5875,
+          "predicted": 6331.5707186703,
+          "seasonal_naive": 5478.0
+        },
+        {
+          "date": "2012-10-16",
+          "actual": 7534,
+          "predicted": 5962.1206608825,
+          "seasonal_naive": 6392.0
+        },
+        {
+          "date": "2012-10-17",
+          "actual": 7461,
+          "predicted": 6617.4294677719,
+          "seasonal_naive": 7691.0
+        },
+        {
+          "date": "2012-10-18",
+          "actual": 7509,
+          "predicted": 6802.7879460524,
+          "seasonal_naive": 7570.0
+        },
+        {
+          "date": "2012-10-19",
+          "actual": 5424,
+          "predicted": 6823.8033751918,
+          "seasonal_naive": 7282.0
+        },
+        {
+          "date": "2012-10-20",
+          "actual": 8090,
+          "predicted": 6292.7535972776,
+          "seasonal_naive": 7109.0
+        },
+        {
+          "date": "2012-10-21",
+          "actual": 6824,
+          "predicted": 6472.5319857314,
+          "seasonal_naive": 6639.0
+        },
+        {
+          "date": "2012-10-22",
+          "actual": 7058,
+          "predicted": 6471.9921815506,
+          "seasonal_naive": 5875.0
+        },
+        {
+          "date": "2012-10-23",
+          "actual": 7466,
+          "predicted": 6670.1594858345,
+          "seasonal_naive": 7534.0
+        },
+        {
+          "date": "2012-10-24",
+          "actual": 7693,
+          "predicted": 6712.4379663558,
+          "seasonal_naive": 7461.0
+        },
+        {
+          "date": "2012-10-25",
+          "actual": 7359,
+          "predicted": 6902.50744011,
+          "seasonal_naive": 7509.0
+        },
+        {
+          "date": "2012-10-26",
+          "actual": 7444,
+          "predicted": 6724.5198216022,
+          "seasonal_naive": 5424.0
+        },
+        {
+          "date": "2012-10-27",
+          "actual": 7852,
+          "predicted": 6722.3134231504,
+          "seasonal_naive": 8090.0
+        },
+        {
+          "date": "2012-10-28",
+          "actual": 4459,
+          "predicted": 6507.5536850688,
+          "seasonal_naive": 6824.0
+        },
+        {
+          "date": "2012-10-29",
+          "actual": 22,
+          "predicted": 5977.7743049577,
+          "seasonal_naive": 7058.0
+        },
+        {
+          "date": "2012-10-30",
+          "actual": 1096,
+          "predicted": 5125.8725968115,
+          "seasonal_naive": 7466.0
+        },
+        {
+          "date": "2012-10-31",
+          "actual": 5566,
+          "predicted": 5152.3170620977,
+          "seasonal_naive": 7693.0
+        },
+        {
+          "date": "2012-11-01",
+          "actual": 5986,
+          "predicted": 6201.5792095742,
+          "seasonal_naive": 7359.0
+        },
+        {
+          "date": "2012-11-02",
+          "actual": 5847,
+          "predicted": 6366.3638533207,
+          "seasonal_naive": 7444.0
+        },
+        {
+          "date": "2012-11-03",
+          "actual": 5138,
+          "predicted": 6312.4983843367,
+          "seasonal_naive": 7852.0
+        },
+        {
+          "date": "2012-11-04",
+          "actual": 5107,
+          "predicted": 5384.0226151534,
+          "seasonal_naive": 4459.0
+        },
+        {
+          "date": "2012-11-05",
+          "actual": 5259,
+          "predicted": 5475.9646276504,
+          "seasonal_naive": 22.0
+        },
+        {
+          "date": "2012-11-06",
+          "actual": 5686,
+          "predicted": 5615.1399137758,
+          "seasonal_naive": 1096.0
+        },
+        {
+          "date": "2012-11-07",
+          "actual": 5035,
+          "predicted": 5522.7068205865,
+          "seasonal_naive": 5566.0
+        },
+        {
+          "date": "2012-11-08",
+          "actual": 5315,
+          "predicted": 5495.9523703838,
+          "seasonal_naive": 5986.0
+        },
+        {
+          "date": "2012-11-09",
+          "actual": 5992,
+          "predicted": 5405.448248794,
+          "seasonal_naive": 5847.0
+        },
+        {
+          "date": "2012-11-10",
+          "actual": 6536,
+          "predicted": 5482.7939076143,
+          "seasonal_naive": 5138.0
+        },
+        {
+          "date": "2012-11-11",
+          "actual": 6852,
+          "predicted": 5400.4081015033,
+          "seasonal_naive": 5107.0
+        },
+        {
+          "date": "2012-11-12",
+          "actual": 6269,
+          "predicted": 5205.6432939598,
+          "seasonal_naive": 5259.0
+        },
+        {
+          "date": "2012-11-13",
+          "actual": 4094,
+          "predicted": 5684.5611064872,
+          "seasonal_naive": 5686.0
+        },
+        {
+          "date": "2012-11-14",
+          "actual": 5495,
+          "predicted": 5273.0357675785,
+          "seasonal_naive": 5035.0
+        },
+        {
+          "date": "2012-11-15",
+          "actual": 5445,
+          "predicted": 5633.2227114524,
+          "seasonal_naive": 5315.0
+        },
+        {
+          "date": "2012-11-16",
+          "actual": 5698,
+          "predicted": 5506.064436462,
+          "seasonal_naive": 5992.0
+        },
+        {
+          "date": "2012-11-17",
+          "actual": 5629,
+          "predicted": 5654.8802629648,
+          "seasonal_naive": 6536.0
+        },
+        {
+          "date": "2012-11-18",
+          "actual": 4669,
+          "predicted": 5410.8188963985,
+          "seasonal_naive": 6852.0
+        },
+        {
+          "date": "2012-11-19",
+          "actual": 5499,
+          "predicted": 5212.0113368504,
+          "seasonal_naive": 6269.0
+        },
+        {
+          "date": "2012-11-20",
+          "actual": 5634,
+          "predicted": 5407.3571111715,
+          "seasonal_naive": 4094.0
+        },
+        {
+          "date": "2012-11-21",
+          "actual": 5146,
+          "predicted": 5329.0463269336,
+          "seasonal_naive": 5495.0
+        },
+        {
+          "date": "2012-11-22",
+          "actual": 2425,
+          "predicted": 5106.0804080835,
+          "seasonal_naive": 5445.0
+        },
+        {
+          "date": "2012-11-23",
+          "actual": 3910,
+          "predicted": 4830.5301849611,
+          "seasonal_naive": 5698.0
+        },
+        {
+          "date": "2012-11-24",
+          "actual": 2277,
+          "predicted": 4944.4496401875,
+          "seasonal_naive": 5629.0
+        },
+        {
+          "date": "2012-11-25",
+          "actual": 2424,
+          "predicted": 4226.4696937368,
+          "seasonal_naive": 4669.0
+        },
+        {
+          "date": "2012-11-26",
+          "actual": 5087,
+          "predicted": 3912.380747625,
+          "seasonal_naive": 5499.0
+        },
+        {
+          "date": "2012-11-27",
+          "actual": 3959,
+          "predicted": 4602.9700337196,
+          "seasonal_naive": 5634.0
+        },
+        {
+          "date": "2012-11-28",
+          "actual": 5260,
+          "predicted": 4635.4420960028,
+          "seasonal_naive": 5146.0
+        },
+        {
+          "date": "2012-11-29",
+          "actual": 5323,
+          "predicted": 4967.4007568803,
+          "seasonal_naive": 2425.0
+        },
+        {
+          "date": "2012-11-30",
+          "actual": 5668,
+          "predicted": 5101.7826826331,
+          "seasonal_naive": 3910.0
+        },
+        {
+          "date": "2012-12-01",
+          "actual": 5191,
+          "predicted": 5084.0146364537,
+          "seasonal_naive": 2277.0
+        },
+        {
+          "date": "2012-12-02",
+          "actual": 4649,
+          "predicted": 4810.9401517562,
+          "seasonal_naive": 2424.0
+        },
+        {
+          "date": "2012-12-03",
+          "actual": 6234,
+          "predicted": 4769.0834287917,
+          "seasonal_naive": 5087.0
+        },
+        {
+          "date": "2012-12-04",
+          "actual": 6606,
+          "predicted": 5294.0978816015,
+          "seasonal_naive": 3959.0
+        },
+        {
+          "date": "2012-12-05",
+          "actual": 5729,
+          "predicted": 5339.9424835485,
+          "seasonal_naive": 5260.0
+        },
+        {
+          "date": "2012-12-06",
+          "actual": 5375,
+          "predicted": 5223.8755184202,
+          "seasonal_naive": 5323.0
+        },
+        {
+          "date": "2012-12-07",
+          "actual": 5008,
+          "predicted": 5207.8004694523,
+          "seasonal_naive": 5668.0
+        },
+        {
+          "date": "2012-12-08",
+          "actual": 5582,
+          "predicted": 5001.576187742,
+          "seasonal_naive": 5191.0
+        },
+        {
+          "date": "2012-12-09",
+          "actual": 3228,
+          "predicted": 5030.5438071372,
+          "seasonal_naive": 4649.0
+        },
+        {
+          "date": "2012-12-10",
+          "actual": 5170,
+          "predicted": 4824.9337158682,
+          "seasonal_naive": 6234.0
+        },
+        {
+          "date": "2012-12-11",
+          "actual": 5501,
+          "predicted": 5031.8330836421,
+          "seasonal_naive": 6606.0
+        },
+        {
+          "date": "2012-12-12",
+          "actual": 5319,
+          "predicted": 5155.1807773444,
+          "seasonal_naive": 5729.0
+        },
+        {
+          "date": "2012-12-13",
+          "actual": 5532,
+          "predicted": 5245.2635921697,
+          "seasonal_naive": 5375.0
+        },
+        {
+          "date": "2012-12-14",
+          "actual": 5611,
+          "predicted": 5276.8429461356,
+          "seasonal_naive": 5008.0
+        },
+        {
+          "date": "2012-12-15",
+          "actual": 5047,
+          "predicted": 5246.1762846517,
+          "seasonal_naive": 5582.0
+        },
+        {
+          "date": "2012-12-16",
+          "actual": 3786,
+          "predicted": 4833.9463334959,
+          "seasonal_naive": 3228.0
+        },
+        {
+          "date": "2012-12-17",
+          "actual": 4585,
+          "predicted": 4748.883611375,
+          "seasonal_naive": 5170.0
+        },
+        {
+          "date": "2012-12-18",
+          "actual": 5557,
+          "predicted": 5001.2110989476,
+          "seasonal_naive": 5501.0
+        },
+        {
+          "date": "2012-12-19",
+          "actual": 5267,
+          "predicted": 5046.2629817422,
+          "seasonal_naive": 5319.0
+        },
+        {
+          "date": "2012-12-20",
+          "actual": 4128,
+          "predicted": 4969.2082695848,
+          "seasonal_naive": 5532.0
+        },
+        {
+          "date": "2012-12-21",
+          "actual": 3623,
+          "predicted": 4737.8944307549,
+          "seasonal_naive": 5611.0
+        },
+        {
+          "date": "2012-12-22",
+          "actual": 1749,
+          "predicted": 4362.5434322501,
+          "seasonal_naive": 5047.0
+        },
+        {
+          "date": "2012-12-23",
+          "actual": 1787,
+          "predicted": 3720.2137528219,
+          "seasonal_naive": 3786.0
+        },
+        {
+          "date": "2012-12-24",
+          "actual": 920,
+          "predicted": 4045.5314106282,
+          "seasonal_naive": 4585.0
+        },
+        {
+          "date": "2012-12-25",
+          "actual": 1013,
+          "predicted": 3660.8969567007,
+          "seasonal_naive": 5557.0
+        },
+        {
+          "date": "2012-12-26",
+          "actual": 441,
+          "predicted": 3656.9772071294,
+          "seasonal_naive": 5267.0
+        },
+        {
+          "date": "2012-12-27",
+          "actual": 2114,
+          "predicted": 3438.7230883928,
+          "seasonal_naive": 4128.0
+        },
+        {
+          "date": "2012-12-28",
+          "actual": 3095,
+          "predicted": 3587.68432187,
+          "seasonal_naive": 3623.0
+        },
+        {
+          "date": "2012-12-29",
+          "actual": 1341,
+          "predicted": 3633.9310949775,
+          "seasonal_naive": 1749.0
+        },
+        {
+          "date": "2012-12-30",
+          "actual": 1796,
+          "predicted": 3033.2799234421,
+          "seasonal_naive": 1787.0
+        },
+        {
+          "date": "2012-12-31",
+          "actual": 2729,
+          "predicted": 3239.7926039494,
+          "seasonal_naive": 920.0
+        }
+      ],
+      "note": "Ridge regression selected by training CV. Earlier holdout demand enters lags after observation. Not a multi-step forecast."
+    },
+    {
+      "id": "model-mae",
+      "title": "Holdout MAE by model",
+      "type": "bar",
+      "xKey": "model",
+      "yKey": "MAE",
+      "data": [
+        {
+          "model": "Weekly seasonal naive",
+          "MAE": 1223.4326241134752
+        },
+        {
+          "model": "Ridge regression",
+          "MAE": 908.4482868267615
+        },
+        {
+          "model": "Gradient-boosted trees",
+          "MAE": 1161.6130383293362
+        }
+      ],
+      "note": "Lower is better. Model choice is based on training CV, not this chart."
+    }
+  ],
+  "models": [
+    {
+      "name": "Weekly seasonal naive",
+      "metrics": {
+        "MAE": 1223.4326241134752,
+        "RMSE": 1790.026835251915,
+        "R2": 0.11291507330851913
+      },
+      "cvMAE": 930.178494623656,
+      "cvFoldMAE": [
+        612.3763440860215,
+        1015.0215053763441,
+        866.6451612903226,
+        1186.6881720430108,
+        970.1612903225806
+      ],
+      "params": {
+        "lag_days": 7
+      },
+      "predictionKey": "seasonal_naive",
+      "note": "Predict target day using its observed demand seven days earlier."
+    },
+    {
+      "name": "Ridge regression",
+      "metrics": {
+        "MAE": 908.4482868267615,
+        "RMSE": 1267.5170837008857,
+        "R2": 0.5552112857269864
+      },
+      "cvMAE": 664.007340872438,
+      "cvFoldMAE": [
+        459.52987983369434,
+        649.4292527611336,
+        616.440316089701,
+        884.3813698642182,
+        710.2558858134427
+      ],
+      "params": {
+        "ridge__alpha": 100.0
+      },
+      "predictionKey": "ridge",
+      "note": "Training-only expanding-window MAE tuning; estimator frozen on holdout; negative predictions clipped at zero."
+    },
+    {
+      "name": "Gradient-boosted trees",
+      "metrics": {
+        "MAE": 1161.6130383293362,
+        "RMSE": 1625.1903449490867,
+        "R2": 0.2687690190413099
+      },
+      "cvMAE": 1009.3338189521897,
+      "cvFoldMAE": [
+        829.7566529582116,
+        712.8402248610355,
+        661.4105188463978,
+        1606.4069543401097,
+        1236.2547437551937
+      ],
+      "params": {
+        "l2_regularization": 10.0,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 7
+      },
+      "predictionKey": "tree",
+      "note": "Training-only expanding-window MAE tuning; estimator frozen on holdout; negative predictions clipped at zero."
+    }
+  ],
+  "methodology": [
+    "Fetch UCI data using the recorded official archive or explicitly requested commit-pinned CSV mirror; record SHA-256 fingerprints and validate keys, counts, date continuity and daily/hourly reconciliation before analysis.",
+    "Use target-date rows with demand lags 1/2/7/14/28 and rolling means 7/14/28 plus standard deviation 7, all shifted one day; add known calendar features.",
+    "Drop 28 warm-up days. Train 2011-01-29\u20132012-08-12 (562 rows); holdout 2012-08-13\u20132012-12-31 (141 rows).",
+    "Compare weekly naive, scaled Ridge and gradient-boosted trees. Tune with five expanding TimeSeriesSplit folds on training only; include baseline when selecting by CV MAE.",
+    "Freeze the fitted estimator on holdout; advance observed demand history daily. Evaluate MAE, RMSE and R\u00b2 on all holdout days. Negative learned predictions clipped at zero."
+  ],
+  "limitations": [
+    "Historical Capital Bikeshare data from Washington, D.C., 2011\u20132012; educational demonstration, not a deployed city demand service.",
+    "Rolling one-step-ahead only: all previous days are observed, including earlier holdout days. Not a 141-day forecast made at a single origin.",
+    "Forecast assumes the previous day's finalized total is available at the forecast cutoff. Late reporting would require additional lag.",
+    "No weather forecasts are provided. Same-day observed weather is excluded from prediction, so storms and unexpected events can cause large errors.",
+    "Demand growth and only two years limit generalization; associations between weather, season and demand are confounded and not causal.",
+    "Missing hourly slots are left missing, not inferred as zero; hourly profiles are conditional on recorded slots.",
+    "Season names follow current UCI metadata and calendar dates, not the archive Readme's inconsistent names. Sample sizes differ; daily weather category 4 is absent."
+  ],
+  "evidence": {
+    "raw_daily_period": "2011-01-01 to 2012-12-31",
+    "feature_warmup_rows": 28,
+    "usable": {
+      "start": "2011-01-29",
+      "end": "2012-12-31",
+      "rows": 703
+    },
+    "train": {
+      "start": "2011-01-29",
+      "end": "2012-08-12",
+      "rows": 562
+    },
+    "holdout": {
+      "start": "2012-08-13",
+      "end": "2012-12-31",
+      "rows": 141
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2011-05-05",
+          "rows": 97
+        },
+        "validation": {
+          "start": "2011-05-06",
+          "end": "2011-08-06",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 2,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2011-08-06",
+          "rows": 190
+        },
+        "validation": {
+          "start": "2011-08-07",
+          "end": "2011-11-07",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 3,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2011-11-07",
+          "rows": 283
+        },
+        "validation": {
+          "start": "2011-11-08",
+          "end": "2012-02-08",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 4,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2012-02-08",
+          "rows": 376
+        },
+        "validation": {
+          "start": "2012-02-09",
+          "end": "2012-05-11",
+          "rows": 93
+        }
+      },
+      {
+        "fold": 5,
+        "train": {
+          "start": "2011-01-29",
+          "end": "2012-05-11",
+          "rows": 469
+        },
+        "validation": {
+          "start": "2012-05-12",
+          "end": "2012-08-12",
+          "rows": 93
+        }
+      }
+    ],
+    "selection_metric": "mean expanding-window validation MAE (five folds), including baseline",
+    "selected_model": "Ridge regression",
+    "selected_prediction_key": "ridge",
+    "features": [
+      "lag_1",
+      "lag_2",
+      "lag_7",
+      "lag_14",
+      "lag_28",
+      "rolling_mean_7",
+      "rolling_mean_14",
+      "rolling_mean_28",
+      "rolling_std_7",
+      "trend_days",
+      "holiday",
+      "workingday",
+      "annual_sin",
+      "annual_cos",
+      "weekday_0",
+      "weekday_1",
+      "weekday_2",
+      "weekday_3",
+      "weekday_4",
+      "weekday_5",
+      "weekday_6"
+    ],
+    "feature_count": 21,
+    "horizon": "rolling one-step-ahead (next day)",
+    "refit_during_holdout": false,
+    "holdout_history": "Earlier holdout actuals are available after each day finishes; never future actuals.",
+    "excluded_predictors": [
+      "cnt",
+      "casual",
+      "registered",
+      "temp",
+      "atemp",
+      "hum",
+      "windspeed",
+      "weathersit"
+    ]
+  },
+  "provenance": {
+    "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "archive_sha256": "63abf6f82d23a8e133fd74fbf184fc2ad5a31cc18f761f3d94c14b3662c97cc8",
+    "day_csv_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+    "hour_csv_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+    "download_method": "Pinned third-party mirror of UCI CSVs; locally assembled cache ZIP, not official archive bytes",
+    "download_urls": [
+      "https://raw.githubusercontent.com/KeithJLZ/UCI-Bike-Sharing-Dataset/f6781459ddfb55e94fc0f984c610a0cd8957b870/day.csv",
+      "https://raw.githubusercontent.com/KeithJLZ/UCI-Bike-Sharing-Dataset/f6781459ddfb55e94fc0f984c610a0cd8957b870/hour.csv",
+      "https://raw.githubusercontent.com/KeithJLZ/UCI-Bike-Sharing-Dataset/f6781459ddfb55e94fc0f984c610a0cd8957b870/Readme.txt"
+    ],
+    "mirror_commit": "f6781459ddfb55e94fc0f984c610a0cd8957b870",
+    "reason": "Official UCI ZIP endpoint timed out during delivery; mirror explicitly requested."
+  }
+}

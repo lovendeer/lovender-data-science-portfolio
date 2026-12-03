@@ -1,0 +1,5 @@
+outcome,customers
+True negative,910
+False positive,125
+False negative,175
+True positive,199

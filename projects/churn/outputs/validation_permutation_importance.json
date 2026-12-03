@@ -1,0 +1,97 @@
+[
+  {
+    "feature": "tenure",
+    "apDecrease": 0.2757256804281317,
+    "std": 0.005573943652591687
+  },
+  {
+    "feature": "InternetService",
+    "apDecrease": 0.072461953805252,
+    "std": 0.011609394629526745
+  },
+  {
+    "feature": "Contract",
+    "apDecrease": 0.05207629421466005,
+    "std": 0.014629038087445189
+  },
+  {
+    "feature": "TotalCharges",
+    "apDecrease": 0.05207078946195905,
+    "std": 0.012823620030241515
+  },
+  {
+    "feature": "MonthlyCharges",
+    "apDecrease": 0.036442000590872325,
+    "std": 0.006743434324541235
+  },
+  {
+    "feature": "PaperlessBilling",
+    "apDecrease": 0.016060545148126826,
+    "std": 0.0045987636231028224
+  },
+  {
+    "feature": "PaymentMethod",
+    "apDecrease": 0.012137524328380911,
+    "std": 0.009063007522209152
+  },
+  {
+    "feature": "TechSupport",
+    "apDecrease": 0.011122823811437855,
+    "std": 0.007620955120248578
+  },
+  {
+    "feature": "MultipleLines",
+    "apDecrease": 0.00860033368491937,
+    "std": 0.0045104227358940185
+  },
+  {
+    "feature": "OnlineSecurity",
+    "apDecrease": 0.008503206876260983,
+    "std": 0.009399931098573568
+  },
+  {
+    "feature": "StreamingMovies",
+    "apDecrease": 0.0069907062725999445,
+    "std": 0.0052863513416418085
+  },
+  {
+    "feature": "PhoneService",
+    "apDecrease": 0.0020248535558469614,
+    "std": 0.0014172839602083894
+  },
+  {
+    "feature": "SeniorCitizen",
+    "apDecrease": 0.001925247388814344,
+    "std": 0.002336335324292803
+  },
+  {
+    "feature": "StreamingTV",
+    "apDecrease": 0.0005800367158966368,
+    "std": 0.004388116702285074
+  },
+  {
+    "feature": "Partner",
+    "apDecrease": 0.00018696394638006986,
+    "std": 0.0001205459984887446
+  },
+  {
+    "feature": "OnlineBackup",
+    "apDecrease": -0.0003059548310661686,
+    "std": 0.006494468751028176
+  },
+  {
+    "feature": "DeviceProtection",
+    "apDecrease": -0.0004161288806430408,
+    "std": 0.0040694262032753255
+  },
+  {
+    "feature": "Dependents",
+    "apDecrease": -0.0005925421057691782,
+    "std": 0.0034030817284870724
+  },
+  {
+    "feature": "gender",
+    "apDecrease": -0.0006837507961780398,
+    "std": 0.0008337306754214159
+  }
+]
