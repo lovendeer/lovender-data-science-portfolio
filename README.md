@@ -99,6 +99,3 @@ docs/                   Provenance, hosting and interview guidance
 .github/workflows/      Automated verification and GitHub Pages deployment
 ```
 
-## Attribution and honest use
-
-Analysis and interface developed with AI assistance for this portfolio. The candidate should understand, reproduce and personalize the work before using it to demonstrate proficiency. Dataset rights remain with their respective original sources; no blanket license is asserted over third-party data, the candidate's portrait or personal CV content. This repository is a portfolio demonstration, not a production decision system or a promise of operational model performance.
